@@ -450,6 +450,7 @@ section{position:relative;z-index:1}
 }
 .xp-step-when{font-family:var(--mono);font-size:11px;color:var(--fg-4)}
 @media(min-width:640px){.xp-step-when{margin-left:auto}}
+.xp-intro{color:var(--fg-3);font-size:14px;margin:0 0 12px}
 .xp-tenure{
   display:inline-block;margin-top:6px;font-family:var(--mono);font-size:10.5px;
   letter-spacing:.1em;text-transform:uppercase;color:var(--fg-4);
@@ -1115,13 +1116,12 @@ body.locked{overflow:hidden}
               <h3><a class="ulink" href="https://tunelab.id/nada" target="_blank" rel="noopener">Nada</a> <span class="dim">by Tunelab</span></h3>
               <span class="ext">↗</span>
             </div>
-            <p>The product I co-founded and lead the engineering for: composing music by humming. The sync layer is provider-agnostic by design, with remote sync interfaces, cursor-based state, an offline queue, and conflict snapshots, all running on our own Cloudflare Workers backend.</p>
+            <p>The product I co-founded and lead the engineering for: composing music by humming. Sync is offline-first and provider-agnostic, decoupled from CloudKit, with offline queueing, cursor-based sync state, and conflict resolution. Incubated by the Apple Developer Institute for Entrepreneurship (Catalyst Program, 2026).</p>
             <p class="proj-stats-note">product totals to date</p>
-            <dl class="proj-stats">
+            <dl class="proj-stats proj-stats--trio">
               <div><dt>registered</dt><dd>2,400+</dd></div>
-              <div><dt>paid</dt><dd>30+</dd></div>
-              <div><dt>projects</dt><dd>2,000+</dd></div>
-              <div><dt>tracks</dt><dd>3,800+</dd></div>
+              <div><dt>app store downloads</dt><dd>2,700+</dd></div>
+              <div><dt>tracks created</dt><dd>7,000+</dd></div>
             </dl>
             <dl class="proj-meta">
               <div><dt>role</dt><dd>Co-Founder · Tech Lead</dd></div>
@@ -1454,10 +1454,10 @@ android  ─┘</div>
           <h3 class="xp-role">Co-Founder · Tech Lead<span class="xp-now"><span class="pulse"></span>current</span></h3>
           <p class="xp-org">Tunelab</p>
           <ul>
-            <li>Architected a provider-agnostic sync foundation (remote sync interfaces, cursor-based sync state, offline queue handling, and conflict resolution snapshots) running on our own Cloudflare Workers backend.</li>
-            <li>Built the internal analytics dashboard on Hono, Cloudflare D1, and React (Vite), pulling product and growth data into one place.</li>
+            <li>Co-founded Tunelab and lead backend and internal tooling for Nada, an iOS app that turns humming into music (<span class="stat">2,400+</span> registered users, <span class="stat">2,700+</span> App Store downloads, <span class="stat">7,000+</span> tracks created). Incubated by the Apple Developer Institute for Entrepreneurship (Catalyst Program, 2026).</li>
+            <li>Built Nada's offline-first data sync: a provider-agnostic layer decoupled from CloudKit, with offline queueing, cursor-based sync state, and conflict resolution.</li>
+            <li>Built the internal analytics dashboard (Hono, Cloudflare D1, React) unifying App Store, Mixpanel, social, ads, and YouTube metrics.</li>
             <li>Built email campaign infrastructure on Cloudflare Email, Queues, and D1, with unsubscribe routing and subscription deduplication.</li>
-            <li>Fixed RevenueCat event duplication and stale dashboard state to keep subscription reporting consistent per user.</li>
             <li>Built markdown-based content tooling on Hono, Cloudflare R2, and React: media uploads, CDN browsing, image compression, soft-delete/restore.</li>
           </ul>
         </div>
@@ -1507,6 +1507,26 @@ android  ─┘</div>
           <ul>
             <li>Taught JavaScript backend development to <span class="stat">70+</span> students across in-person learning sessions.</li>
             <li>Used interactive teaching strategies to lift engagement and comprehension.</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="xp rv">
+        <div>
+          <div class="xp-when">Mar 2025 – Dec 2025</div>
+          <div class="xp-tenure">10 mos</div>
+        </div>
+        <div>
+          <h3 class="xp-role">iOS Developer Intern</h3>
+          <p class="xp-org">Apple Developer Academy · Bali</p>
+          <p class="xp-intro">Completed <span class="stat">6</span> Challenge Based Learning challenges in ten months as the coder in cross-functional teams, owning iOS and backend.</p>
+          <ul>
+            <li><strong>Nada</strong> (final challenge): iOS app that turns humming into music, built with my team Tunelab. Led the app architecture and the backend; still live after the Academy (<span class="stat">2,400+</span> users, <span class="stat">2,700+</span> App Store downloads).</li>
+            <li><strong>SplitBill</strong>: AI receipt-scanning bill splitter. Built the SwiftUI + SwiftData app, then rebuilt it with Clean Architecture on a Laravel 12 + Octane API with queued receipt analysis and swappable Gemini/OpenAI providers.</li>
+            <li><strong>Skyloon Crew</strong>: multiplayer party game where players steer a SceneKit boat on Mac using iPhone and Apple Watch as motion controllers. Built the controller app and real-time sync over MultipeerConnectivity.</li>
+            <li><strong>Reefey</strong>: marine-life identification app for snorkelers. Built the AVFoundation camera, the camera-to-AI identification flow and collections, and researched an ML color-correction model for dim underwater photos.</li>
+            <li><strong>Pencatatan</strong>: personal finance tracker on Core Data with income, expense and transfer entries, budgeting and balance reconciliation.</li>
+            <li><strong>Cultrip</strong>: cultural-trip discovery app with maps, camera and categories, backed by a Laravel API for nearby places and image uploads.</li>
           </ul>
         </div>
       </li>
@@ -1797,20 +1817,19 @@ android  ─┘</div>
       </article>
 
       <article class="card rv" style="--d:70ms">
-        <div class="when">Feb 2025 – Dec 2025</div>
+        <div class="when">Mar 2025 – Dec 2025</div>
         <h3><a class="ulink" href="https://developeracademy.apps.binus.ac.id/bali/" target="_blank" rel="noopener">Apple Developer Academy</a></h3>
         <p class="sub">Bali · Cohort 2025 · iOS Developer Internship</p>
-        <p>A ten-month intensive focused on iOS development and the entrepreneurial side of shipping native apps end to end, built around Challenge Based Learning with cross-functional student teams.</p>
+        <p>A ten-month iOS program built around Challenge Based Learning in cross-functional teams. The six apps I built there are listed under experience.</p>
         <ul>
-          <li>Swift &amp; SwiftUI</li>
-          <li>App design and prototyping</li>
-          <li>Core Apple frameworks: CoreMotion, Watch Connectivity, Multipeer</li>
-          <li>Agile project management</li>
+          <li>Swift, SwiftUI, SwiftData, CloudKit</li>
+          <li>AVFoundation, SceneKit, MultipeerConnectivity</li>
+          <li>Where Nada and Tunelab started</li>
         </ul>
       </article>
 
       <article class="card rv" style="--d:140ms">
-        <div class="when">Aug 2019 – Jan 2024</div>
+        <div class="when">Aug 2019 – Jul 2023</div>
         <h3><a class="ulink" href="https://umn.ac.id" target="_blank" rel="noopener">Universitas Multimedia Nusantara</a></h3>
         <p class="sub">B.Sc. Information Systems · GPA 3.85 / 4.00</p>
         <p>Information systems with a heavy dose of software engineering, algorithms, and data foundations.</p>
