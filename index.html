@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reza Juliandri · Senior Backend Engineer</title>
-<meta name="description" content="Senior backend engineer in Tangerang, Indonesia. Nine years designing APIs, database schemas, and automation for fraud and trust infrastructure at Kredibel, and co-founder of Tunelab.">
+<meta name="description" content="Senior backend engineer in Tangerang, Indonesia, building backends since 2018: APIs, PostgreSQL, infrastructure and automation for fraud and trust at Kredibel, and co-founder of Tunelab.">
 <meta name="author" content="Reza Juliandri">
 <meta name="theme-color" content="#08090a">
 <link rel="canonical" href="https://rezajuliandri.my.id/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rezajuliandri.my.id/">
 <meta property="og:title" content="Reza Juliandri · Senior Backend Engineer">
-<meta property="og:description" content="Nine years designing APIs, database schemas, and automation for fraud and trust infrastructure.">
+<meta property="og:description" content="Building backends since 2018: APIs, PostgreSQL, infrastructure and automation for fraud and trust.">
 <meta property="og:image" content="https://rezajuliandri.my.id/profile.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -664,7 +664,7 @@ body.locked{overflow:hidden}
         <p class="hero-copy rv" style="--d:180ms">
           I build the half of the product nobody sees: request handling, database
           schemas, background jobs, and integrations that have to stay correct on the
-          worst day of the month. <span data-yrs-word>Nine</span> years of it, now as senior backend engineer on
+          worst day of the month. I've done it since 2018, now as senior backend engineer on
           fraud and trust infrastructure at
           <a class="ulink" href="https://www.kredibel.com" target="_blank" rel="noopener">Kredibel</a>,
           and tech lead of Tunelab on the side.
@@ -699,7 +699,7 @@ body.locked{overflow:hidden}
     <dl class="strip rv" style="--d:360ms">
       <div><dt>currently</dt><dd>Kredibel · Tunelab · Anadex</dd></div>
       <div><dt>based in</dt><dd id="clock">Tangerang, ID</dd></div>
-      <div><dt>shipping since</dt><dd>2017 &middot; <span data-yrs-num>9</span>+ yrs</dd></div>
+      <div><dt>shipping since</dt><dd>2018</dd></div>
       <div><dt>writes</dt><dd>PHP · TypeScript · Swift</dd></div>
     </dl>
   </div>
@@ -761,7 +761,7 @@ body.locked{overflow:hidden}
           <div><dt>based in</dt><dd>Tangerang,<br>Indonesia</dd></div>
           <div><dt>focus</dt><dd>Backend<br>Automation<br>Machine learning</dd></div>
           <div><dt>writes</dt><dd>PHP<br>TypeScript<br>Swift</dd></div>
-          <div><dt>experience</dt><dd><span data-yrs-num>9</span>+ years<br>since 2017</dd></div>
+          <div><dt>backend</dt><dd>since 2018</dd></div>
         </dl>
       </div>
     </div>
@@ -1084,14 +1084,14 @@ body.locked{overflow:hidden}
             <dl class="proj-meta">
               <div><dt>role</dt><dd>Senior Backend Engineer</dd></div>
               <div><dt>years</dt><dd>2018 – present</dd></div>
-              <div><dt>scope</dt><dd>API design · query &amp; index tuning · internal apps · integrations</dd></div>
+              <div><dt>scope</dt><dd>API design · infra migration · PostgreSQL replication · disaster recovery · monitoring</dd></div>
             </dl>
             <div class="flow">mobile · internal · web ─▶ nginx ─┬─▶ <b>laravel</b> ─▶ postgresql · redis
                                   └─▶ <b>flask</b> · scraping</div>
             <div class="proj-tags">
               <span class="tag tag--hi">Laravel</span><span class="tag tag--hi">Lumen</span><span class="tag tag--hi">PostgreSQL</span>
               <span class="tag">Python</span><span class="tag">Flask</span>
-              <span class="tag">Redis</span><span class="tag">Nginx</span><span class="tag">Filament</span>
+              <span class="tag">Redis</span><span class="tag">Nginx</span><span class="tag">Grafana</span><span class="tag">Filament</span>
             </div>
           </div>
         </article>
@@ -1118,7 +1118,7 @@ body.locked{overflow:hidden}
             <p>The product I co-founded and lead the engineering for: composing music by humming. The sync layer is provider-agnostic by design, with remote sync interfaces, cursor-based state, an offline queue, and conflict snapshots, all running on our own Cloudflare Workers backend.</p>
             <p class="proj-stats-note">product totals to date</p>
             <dl class="proj-stats">
-              <div><dt>registered</dt><dd>1,043</dd></div>
+              <div><dt>registered</dt><dd>2,400+</dd></div>
               <div><dt>paid</dt><dd>30+</dd></div>
               <div><dt>projects</dt><dd>2,000+</dd></div>
               <div><dt>tracks</dt><dd>3,800+</dd></div>
@@ -1380,18 +1380,27 @@ android  ─┘</div>
                 <span class="xp-step-when">Feb 2026 – Present</span>
               </div>
               <ul>
-                <li>Design and evolve relational data models in PostgreSQL for profile and watchlist normalisation, including migration strategy and cutover safeguards.</li>
-                <li>Refactor the Laravel backend around clearer service and DTO layers, and expand controller test coverage to hold regressions down under continuous delivery.</li>
-                <li>Harden auth: JWT best practices, refresh token handling, and secure error masking so failures don't leak anything sensitive.</li>
-                <li>Modernise internal Python services: Python 3.13 and Docker-based containerisation for consistent dev and deploy environments.</li>
+                <li>Built fraud-reporting APIs behind <span class="stat">283k+</span> scam reports, <span class="stat">177k+</span> blacklisted entries and <span class="stat">Rp424.6B+</span> in losses avoided.</li>
+                <li>Serve millions of requests per month at <span class="stat">99.9%</span> uptime, p95 under <span class="stat">500 ms</span>.</li>
+                <li>Ran the production migration to new infrastructure; run PostgreSQL (<span class="stat">50 GB+</span>) with cross-region replicas.</li>
+                <li>Built disaster recovery (tested restores, encrypted R2 backups) and Grafana/Prometheus monitoring with <span class="stat">23</span> alert rules.</li>
+                <li>Built OIDC/PKCE SSO with mandatory OTP across all apps and hardened API authorization.</li>
+                <li>Built an LLM-assisted adverse-media pipeline; improved and migrated the KYC service (OCR fixes, lower memory use).</li>
               </ul>
             </li>
             <li class="xp-step">
               <div class="xp-step-head">
                 <span class="xp-step-role">Backend Engineer</span>
-                <span class="xp-step-kind">contract</span>
+                <span class="xp-step-kind">part-time</span>
                 <span class="xp-step-when">Feb 2025 – Feb 2026</span>
               </div>
+              <ul>
+                <li>Remote, alongside the Apple Developer Academy in Bali.</li>
+                <li>Built a dedicated enterprise API service for a client (Laravel Octane): token-based access, company and employee invitations, role permissions and activity logging.</li>
+                <li>Moved file storage from Google Cloud Storage to Cloudflare R2 through an S3-compatible storage service.</li>
+                <li>Hardened the public API with login rate limiting, CAPTCHA, IP logging and account suspension.</li>
+                <li>Fixed N+1 queries and redirect issues on kredibel.com and shipped <span class="stat">14</span> releases.</li>
+              </ul>
             </li>
             <li class="xp-step">
               <div class="xp-step-head">
@@ -1400,9 +1409,11 @@ android  ─┘</div>
                 <span class="xp-step-when">Jan 2023 – Feb 2025</span>
               </div>
               <ul>
-                <li>Owned the API surface for the business and mobile products, working alongside the frontend and mobile teams.</li>
-                <li>Kept <span class="stat">80%+</span> automated test coverage on backend code while shipping new features.</li>
-                <li>Monitored and improved performance and security of backend systems continuously.</li>
+                <li>Decided to consolidate the Lumen microservices back into a single Laravel app and led the kredibel.com rebuild, cutting operational overhead for a small team; moved the site from kredibel.co.id to kredibel.com.</li>
+                <li>Built the adverse-media pipeline in Python: news scraping, named-entity recognition and ML classification with confidence scores, later published at IEEE IBDAP 2024.</li>
+                <li>Built business registration, claim and verification flows with queued jobs for Kredibel Business.</li>
+                <li>Added anti-scraping protection, stronger password rules, account deletion and cursor pagination for faster listings.</li>
+                <li>Set up GitLab CI/CD with SAST, secret detection and dependency scanning.</li>
               </ul>
             </li>
             <li class="xp-step">
@@ -1412,7 +1423,9 @@ android  ─┘</div>
                 <span class="xp-step-when">Apr 2022 – Aug 2022</span>
               </div>
               <ul>
-                <li>Ran the Business API and Mobile API on a customised Lumen setup that made day-to-day development faster.</li>
+                <li>Built the subscription and payment flow for Kredibel Business: plans, orders, payment notifications and billing views.</li>
+                <li>Added business and bank-account verification to the Business API, and Google sign-in and unit tests to the auth service.</li>
+                <li>Added anti-scraping protection to phone-number lookups on kredibel.com.</li>
               </ul>
             </li>
             <li class="xp-step">
@@ -1422,9 +1435,10 @@ android  ─┘</div>
                 <span class="xp-step-when">Aug 2018 – Apr 2022</span>
               </div>
               <ul>
-                <li>Built the APIs behind the mobile and web apps, standardising responses against Google and Facebook API conventions.</li>
-                <li>Migrated a legacy application onto a current Laravel version.</li>
-                <li>Built the billing and payment system for Kredibel Business and Enterprise, and owned the Business database structure.</li>
+                <li>Designed and built the Kredibel backend architecture: Lumen microservices (auth, API, bank, admin, log, mobile) on a shared core with one JSON response and error standard.</li>
+                <li>Built the developer platform: access tokens for the CDD and fraud APIs, and a Vue single-page app for developers.</li>
+                <li>Built the billing and payment system and the Nuxt admin dashboard for business accounts and bank-account verification.</li>
+                <li>Migrated the legacy app to a current Laravel version, and set up QA checks in GitLab CI.</li>
               </ul>
             </li>
           </ol>
@@ -1434,7 +1448,7 @@ android  ─┘</div>
       <li class="xp rv">
         <div>
           <div class="xp-when">Nov 2025 – Present</div>
-          <div class="xp-tenure">10 mos</div>
+          <div class="xp-tenure">1 yr 2 mos</div>
         </div>
         <div>
           <h3 class="xp-role">Co-Founder · Tech Lead<span class="xp-now"><span class="pulse"></span>current</span></h3>
@@ -1452,7 +1466,7 @@ android  ─┘</div>
       <li class="xp rv">
         <div>
           <div class="xp-when">Jun 2026 – Present</div>
-          <div class="xp-tenure">2 mos</div>
+          <div class="xp-tenure">7 mos</div>
         </div>
         <div>
           <h3 class="xp-role">Founder · Sole Engineer<span class="xp-now"><span class="pulse"></span>current</span></h3>
@@ -1620,14 +1634,16 @@ android  ─┘</div>
 
     <div class="cards">
       <article class="card card--wide rv">
-        <div class="when">Jul 2024 – Aug 2026 · 2 yrs 2 mos</div>
+        <div class="when">Jul 2024 – Present</div>
         <h3>Front of House</h3>
-        <p class="sub">Google for Developers · Jakarta</p>
+        <p class="sub">Google for Developers · AWS User Group Indonesia · Jakarta</p>
         <p>Preparing the presentation material and checking the equipment before an event starts, then keeping the session running to schedule on the day, in constant coordination with the live streaming team.</p>
         <dl class="event-years">
           <div>
             <dt>2026</dt>
             <dd>
+              <span>AWS Community Day, AWS User Group Indonesia</span>
+              <span>DevFest, Cloud Jakarta</span>
               <span>Cloud Next Extended Jakarta × KodingDeepDive</span>
               <span>Build with AI, Cloud Jakarta</span>
             </dd>

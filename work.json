@@ -6,8 +6,10 @@
     "stack": [
       "Laravel",
       "Lumen",
+      "Go",
+      "Python",
       "PostgreSQL",
-      "Python"
+      "Redis"
     ],
     "platform": {
       "scam_reports": "283099+",
@@ -45,7 +47,7 @@
       "Cloudflare"
     ],
     "traction": {
-      "registered_users": 1043,
+      "registered_users": "2400+",
       "paying_users": "30+",
       "projects": "2000+",
       "tracks": "3800+"
