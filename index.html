@@ -1,26 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reza Juliandri · Senior Backend Engineer</title>
 <meta name="description" content="Senior backend engineer in Tangerang, Indonesia, building backends since 2018: APIs, PostgreSQL, infrastructure and automation for fraud and trust at Kredibel, and co-founder of Tunelab.">
 <meta name="author" content="Reza Juliandri">
-<meta name="theme-color" content="#08090a">
 <link rel="canonical" href="https://rezajuliandri.my.id/">
-
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rezajuliandri.my.id/">
 <meta property="og:title" content="Reza Juliandri · Senior Backend Engineer">
 <meta property="og:description" content="Building backends since 2018: APIs, PostgreSQL, infrastructure and automation for fraud and trust.">
 <meta property="og:image" content="https://rezajuliandri.my.id/profile.jpg">
 <meta name="twitter:card" content="summary_large_image">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap">
-
+<meta name="theme-color" content="#ffffff">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,2296 +32,902 @@
   "sameAs": ["https://github.com/ppabcd", "https://linkedin.com/in/rezajuliandri"]
 }
 </script>
-
-<script>document.documentElement.className = 'js';</script>
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ── tokens ─────────────────────────────────────────────────────── */
 :root{
-  --bg:#08090a; --bg-2:#0c0e10; --bg-3:#111417; --bg-4:#151a1d;
-  --line:#1a1e21; --line-2:#272d31; --line-3:#394247;
-  --fg:#e9ecee; --fg-2:#a3acb0; --fg-3:#6b7478; --fg-4:#4a5155;
-  --accent:#5b8def; --accent-2:#2f5896; --accent-glow:rgba(91,141,239,.10);
-  --amber:#d9a441; --blue:#7aa2f7;
-  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --max:1160px; --pad:clamp(20px,5vw,44px);
-  --ease:cubic-bezier(.22,.61,.36,1);
+  --bg:#fff; --band:#f7f7f8; --text:#0f1115; --muted:#565b66; --faint:#6b7080;
+  --border:#e6e7eb; --accent:#5b5bd6; --accent-hover:#4a4ac4; --accent-soft:#eeeefc;
+  --radius:12px; --shadow:0 1px 2px rgba(15,17,21,.04),0 4px 16px rgba(15,17,21,.04);
+  --max:1160px;
 }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+img{max-width:100%;display:block}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1,h2,h3,h4{margin:0;letter-spacing:-.02em;line-height:1.15}
+p{margin:0}
+ul{margin:0;padding:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--text);color:#fff;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ── reset ──────────────────────────────────────────────────────── */
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:72px}
-body{
-  margin:0;background:var(--bg);color:var(--fg);
-  font-family:var(--sans);font-size:16px;line-height:1.65;
-  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
-  overflow-x:hidden;
-}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-ul,ol,dl,dd,figure{margin:0;padding:0;list-style:none}
-h1,h2,h3,h4,p{margin:0}
-::selection{background:var(--accent);color:#050b18}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-::-webkit-scrollbar{width:9px;height:9px}
-::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:var(--line-2);border:2px solid var(--bg);border-radius:6px}
-::-webkit-scrollbar-thumb:hover{background:var(--line-3)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:10px;font-weight:500;font-size:15px;border:1px solid var(--border);background:#fff;color:var(--text);transition:background .15s,border-color .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{text-decoration:none;border-color:#d4d6dc;background:#fafafb}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 1px 2px rgba(91,91,214,.3),inset 0 1px 0 rgba(255,255,255,.15)}
+.btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn-sm{height:36px;padding:0 14px;font-size:14px;border-radius:9px}
+.btn svg{width:16px;height:16px;flex:none}
+.link-arrow{font-weight:500;display:inline-flex;align-items:center;gap:6px}
 
-/* blueprint grid, fades out below the fold */
-body::before{
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:
-    linear-gradient(var(--line) 1px,transparent 1px),
-    linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:72px 72px;
-  opacity:.5;
-  -webkit-mask-image:radial-gradient(ellipse 90% 55% at 50% -5%,#000 0%,transparent 72%);
-  mask-image:radial-gradient(ellipse 90% 55% at 50% -5%,#000 0%,transparent 72%);
-}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.78);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid rgba(230,231,235,.8)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{font-weight:600;color:var(--text);letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.brand:hover{text-decoration:none}
+.brand-mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#6e6ee6,#4a4ac4);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{color:var(--muted);font-size:14px;font-weight:500;padding:8px 12px;border-radius:8px}
+.nav-links a:hover{color:var(--text);background:var(--band);text-decoration:none}
+.nav-right{display:flex;align-items:center;gap:8px}
+.menu{display:none;position:relative}
+.menu summary{list-style:none;cursor:pointer;height:36px;width:36px;display:grid;place-items:center;border:1px solid var(--border);border-radius:9px;background:#fff}
+.menu summary::-webkit-details-marker{display:none}
+.menu-panel{position:absolute;right:0;top:44px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 8px 30px rgba(15,17,21,.1);padding:6px;min-width:190px}
+.menu-panel a{display:block;padding:10px 12px;color:var(--text);border-radius:8px;font-size:15px}
+.menu-panel a:hover{background:var(--band);text-decoration:none}
 
-/* ── primitives ─────────────────────────────────────────────────── */
-.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad);position:relative;z-index:1}
-.mono{font-family:var(--mono)}
-.dim{color:var(--fg-3)}
-.acc{color:var(--accent)}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:88px 0 72px}
+.hero::before{content:"";position:absolute;inset:-200px -10% auto;height:640px;background:radial-gradient(50% 50% at 30% 40%,rgba(91,91,214,.13),transparent 70%),radial-gradient(40% 40% at 80% 30%,rgba(140,120,240,.10),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:64px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--accent);background:var(--accent-soft);border:1px solid #dcdcf7;padding:5px 12px;border-radius:999px;margin-bottom:22px}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.hero h1{font-size:clamp(36px,5.6vw,60px);font-weight:700;letter-spacing:-.035em;line-height:1.05}
+.hero .sub{font-size:clamp(17px,1.6vw,19px);color:var(--muted);margin-top:22px;max-width:580px;line-height:1.6}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:32px}
+.hero-cta .link-arrow{margin-left:6px}
+.currently{margin-top:28px;font-size:14px;color:var(--faint);display:flex;gap:8px;align-items:flex-start}
+.currently svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--accent)}
+.portrait{position:relative;margin:14px}
+.portrait::before{content:"";position:absolute;inset:-14px;border-radius:32px;background:linear-gradient(140deg,rgba(91,91,214,.28),rgba(91,91,214,.04));border:1px solid rgba(91,91,214,.22)}
+.portrait img{position:relative;border-radius:24px;aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:0 30px 60px -20px rgba(30,27,75,.45)}
 
-.kbd{
-  font-family:var(--mono);font-size:11px;letter-spacing:.02em;
-  color:var(--fg-3);border:1px solid var(--line-2);border-radius:3px;
-  padding:2px 6px;background:var(--bg-3);
-}
+/* kpis */
+.kpis{padding:0 0 72px}
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--border);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+.kpi{padding:24px 22px;border-left:1px solid var(--border)}
+.kpi:first-child{border-left:0}
+.kpi-num{font-size:28px;font-weight:700;letter-spacing:-.03em;color:var(--accent);line-height:1.1}
+.kpi-label{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.4}
+.footnote{font-size:13px;color:var(--faint);margin-top:14px}
 
-.tag{
-  display:inline-flex;align-items:center;gap:6px;
-  font-family:var(--mono);font-size:11.5px;letter-spacing:.01em;
-  color:var(--fg-2);background:var(--bg-3);
-  border:1px solid var(--line-2);border-radius:3px;
-  padding:4px 9px;transition:color .2s,border-color .2s,background .2s;
-}
-.tag::before{content:"";width:3px;height:3px;background:var(--fg-4);transition:background .2s}
-.tag:hover{color:var(--fg);border-color:var(--line-3)}
-.tag:hover::before{background:var(--accent)}
-.tag--hi{color:var(--accent);border-color:var(--accent-2);background:var(--accent-glow)}
-.tag--hi::before{background:var(--accent)}
+/* sections */
+section{scroll-margin-top:72px}
+.band{background:var(--band);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.section{padding:96px 0}
+.section-head{margin-bottom:44px;max-width:640px}
+.kicker{font-size:13px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.section-head h2{font-size:clamp(30px,3.6vw,40px);font-weight:700;letter-spacing:-.03em}
+.section-head p{color:var(--muted);font-size:18px;margin-top:12px}
 
-.ulink{
-  color:var(--fg);
-  background-image:linear-gradient(var(--accent),var(--accent));
-  background-repeat:no-repeat;background-position:0 100%;background-size:0 1px;
-  -webkit-box-decoration-break:clone;box-decoration-break:clone;
-  transition:background-size .35s var(--ease),color .25s;
-}
-.ulink:hover{color:var(--accent);background-size:100% 1px}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
 
-.arrow-link{
-  display:inline-flex;align-items:center;gap:8px;
-  font-family:var(--mono);font-size:12px;letter-spacing:.06em;
-  text-transform:uppercase;color:var(--fg-3);transition:color .25s;
-}
-.arrow-link span:last-child{transition:transform .25s var(--ease)}
-.arrow-link:hover{color:var(--accent)}
-.arrow-link:hover span:last-child{transform:translateX(4px)}
+/* case studies */
+.cases{display:grid;gap:20px}
+.case{padding:36px}
+.case-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.case-num{font-size:13px;font-weight:600;color:var(--accent);margin-bottom:8px}
+.case h3{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.case-tag{font-size:13px;font-weight:500;color:var(--muted);background:var(--band);border:1px solid var(--border);padding:5px 11px;border-radius:999px;white-space:nowrap}
+.case-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--border)}
+.case-col{padding:24px 24px 0 0}
+.case-col+.case-col{padding-left:24px;border-left:1px solid var(--border)}
+.case-col h4{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.case-col h4 svg{width:15px;height:15px;color:var(--accent)}
+.case-col p{color:#30343d;font-size:15px;line-height:1.65}
+.case-col.outcome p{color:var(--text);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.chip{font-size:13px;font-weight:500;color:#3a3f4a;background:var(--band);border:1px solid var(--border);padding:4px 10px;border-radius:7px}
+.chip.hi{background:var(--accent-soft);border-color:#d6d6f5;color:#3f3fb0}
+.case .chips{margin-top:28px}
 
-/* reveal on scroll; only hidden while JS is around to reveal it again */
-.js .rv{opacity:0;transform:translateY(16px)}
-.rv.in{opacity:1;transform:none;transition:opacity .7s var(--ease) var(--d,0ms),transform .7s var(--ease) var(--d,0ms)}
+/* products */
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.product{display:flex;flex-direction:column;overflow:hidden}
+.product-media{aspect-ratio:16/10;border-bottom:1px solid var(--border);background:var(--band);display:grid;place-items:center;overflow:hidden}
+.product-media img.cover{width:100%;height:100%;object-fit:cover}
+.media-nada{background:#fff6f1}
+.media-nada img{width:56%;max-height:40%;object-fit:contain}
+.media-anadex{background:#f5f5fb;display:flex;align-items:center;justify-content:center;gap:16px;padding:24px}
+.media-anadex .icon{width:72px;height:72px;border-radius:16px;box-shadow:0 4px 14px rgba(15,17,21,.12)}
+.media-anadex .word{max-width:52%;max-height:48px;object-fit:contain}
+.product-body{padding:24px;display:flex;flex-direction:column;flex:1}
+.product-body h3{font-size:20px;font-weight:600}
+.product-role{font-size:13px;color:var(--faint);margin-top:4px}
+.product-body>p{color:var(--muted);font-size:15px;margin-top:14px}
+.stats{list-style:none;display:grid;gap:8px;margin:20px 0 22px;padding-top:18px;border-top:1px solid var(--border)}
+.stats li{display:flex;align-items:baseline;gap:10px;font-size:14px;color:var(--muted)}
+.stats b{color:var(--text);font-weight:600;min-width:84px}
+.stats-note{font-size:12px;color:var(--faint);margin-top:-12px;margin-bottom:18px}
+.product .link-arrow{margin-top:auto;font-size:15px}
 
-/* ── scroll progress ────────────────────────────────────────────── */
-#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:60;transition:width .1s linear}
+/* experience */
+.timeline{display:grid;gap:16px}
+.exp{display:grid;grid-template-columns:240px 1fr;gap:32px;padding:28px}
+.exp-meta h3{font-size:19px;font-weight:600}
+.exp-meta .org{font-size:14px;color:var(--muted);margin-top:4px}
+.exp-meta .when{font-size:13px;color:var(--faint);margin-top:8px}
+.exp-meta .note{font-size:13px;color:var(--accent);margin-top:8px;font-weight:500}
+.role{font-weight:600;font-size:16px}
+.role-meta{font-size:13px;color:var(--faint);margin-top:2px}
+.bullets{list-style:none;margin-top:12px;display:grid;gap:8px}
+.bullets li{position:relative;padding-left:18px;color:#30343d;font-size:15px}
+.bullets li::before{content:"";position:absolute;left:2px;top:.68em;width:6px;height:6px;border-radius:50%;background:#c8c9f2}
+details.more{margin-top:18px;border:1px solid var(--border);border-radius:10px;background:#fcfcfd}
+details.more>summary{cursor:pointer;list-style:none;padding:12px 16px;font-size:14px;font-weight:500;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:10px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary:hover{background:var(--band)}
+details.more>summary .chev{width:16px;height:16px;color:var(--faint);transition:transform .2s}
+details.more[open]>summary .chev{transform:rotate(180deg)}
+details.more[open]>summary{border-bottom:1px solid var(--border);border-radius:10px 10px 0 0}
+.more-body{padding:6px 16px 16px}
+.sub-role{padding:14px 0;border-bottom:1px solid var(--border)}
+.sub-role:last-child{border-bottom:0;padding-bottom:0}
+.sub-role p{font-size:14.5px;color:#30343d;margin-top:6px}
+.teach{display:grid;gap:20px}
+.teach>div+div{padding-top:20px;border-top:1px solid var(--border)}
+.teach p{font-size:15px;color:#30343d;margin-top:6px}
+.oneliners{display:grid;gap:14px}
 
-/* ── header ─────────────────────────────────────────────────────── */
-.skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--accent);color:#050b18;padding:10px 16px;font-family:var(--mono);font-size:12px}
-.skip:focus{left:12px;top:12px}
+/* earlier projects */
+.mini-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.mini{overflow:hidden;display:flex;flex-direction:column}
+.mini img{aspect-ratio:16/10;object-fit:cover;width:100%;border-bottom:1px solid var(--border)}
+.mini-body{padding:16px}
+.mini-body h3{font-size:16px;font-weight:600}
+.mini-body p{font-size:14px;color:var(--muted);margin-top:6px}
+.mini-body .tech{font-size:13px;color:var(--faint);margin-top:8px}
+.ux-title{font-size:15px;font-weight:600;margin:36px 0 14px}
+.ux-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.ux{overflow:hidden}
+.ux img{aspect-ratio:4/3;object-fit:cover;width:100%;border-bottom:1px solid var(--border)}
+.ux div{padding:10px 12px;font-size:13px;color:var(--muted)}
+.ux b{display:block;color:var(--text);font-size:14px;font-weight:600}
+.more-link{margin-top:28px;display:inline-flex}
 
-header{
-  position:fixed;top:0;left:0;right:0;z-index:50;
-  background:rgba(8,9,10,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
-}
-.hdr{display:flex;align-items:center;justify-content:space-between;gap:20px;height:60px}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px}
-.brand-path{color:var(--fg-3)}
-.brand-path b{color:var(--fg);font-weight:500}
+/* about */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+.about-photo{border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:0 20px 50px -16px rgba(60,60,140,.18)}
+.about-photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.about-text p{font-size:18px;color:#30343d;line-height:1.7}
+.about-text p+p{margin-top:18px}
 
-nav.main{display:flex;align-items:center;gap:2px}
-nav.main a{
-  display:flex;align-items:baseline;gap:6px;padding:6px 10px;border-radius:3px;
-  font-family:var(--mono);font-size:12px;color:var(--fg-3);
-  transition:color .2s,background .2s;
-}
-nav.main a i{font-style:normal;font-size:10px;color:var(--fg-4);transition:color .2s}
-nav.main a:hover{color:var(--fg);background:var(--bg-3)}
-nav.main a:hover i{color:var(--accent)}
-nav.main a.active{color:var(--fg)}
-nav.main a.active i{color:var(--accent)}
+/* stack */
+.stack{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.stack .card{padding:24px}
+.stack h3{font-size:15px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.stack h3 span{width:28px;height:28px;border-radius:8px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent)}
+.stack h3 svg{width:15px;height:15px}
+.legend{font-size:13px;color:var(--faint);margin-top:16px;display:flex;align-items:center;gap:8px}
+.legend .chip{padding:2px 8px}
 
-.hdr-status{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--fg-3)}
-.pulse{position:relative;display:inline-flex;width:7px;height:7px;flex:none}
-.pulse::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);animation:ping 2.4s cubic-bezier(0,0,.2,1) infinite}
-.pulse::after{content:"";position:relative;width:7px;height:7px;border-radius:50%;background:var(--accent)}
-@keyframes ping{75%,100%{transform:scale(2.4);opacity:0}}
+/* credentials */
+.creds{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.creds .card{padding:26px}
+.creds h3{font-size:16px;font-weight:600;margin-bottom:16px}
+.cred-list{list-style:none;display:grid;gap:14px}
+.cred-list li{font-size:15px;color:#30343d;line-height:1.5}
+.cred-list strong{display:block;color:var(--text);font-weight:600}
+.cred-list .m{font-size:13.5px;color:var(--faint)}
+.cert-thumbs{display:flex;gap:12px;margin-top:18px}
+.cert-thumbs img{width:50%;border-radius:8px;border:1px solid var(--border);aspect-ratio:4/3;object-fit:cover}
 
-.burger{display:none;width:34px;height:34px;place-items:center;border:1px solid var(--line-2);border-radius:3px}
-.burger svg{width:16px;height:16px}
-.burger svg path[hidden]{display:none}
+/* contact */
+.contact{padding:96px 0}
+.contact-card{position:relative;overflow:hidden;text-align:center;padding:64px 32px;border-radius:20px;border:1px solid var(--border);background:#fff;box-shadow:var(--shadow)}
+.contact-card::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 50% 0%,rgba(91,91,214,.12),transparent 70%);pointer-events:none}
+.contact-card>*{position:relative}
+.contact-card h2{font-size:clamp(34px,4.4vw,48px);font-weight:700;letter-spacing:-.035em}
+.contact-card p{color:var(--muted);font-size:18px;margin:14px auto 0;max-width:520px}
+.contact-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
+footer{border-top:1px solid var(--border);padding:28px 0;font-size:14px;color:var(--faint)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--muted)}
 
-#mobnav{display:none;border-top:1px solid var(--line);background:var(--bg)}
-#mobnav.open{display:block}
-#mobnav .wrap{padding-block:14px}
-#mobnav a{display:flex;justify-content:space-between;padding:11px 0;font-family:var(--mono);font-size:13px;color:var(--fg-2);border-bottom:1px solid var(--line)}
-#mobnav a:last-child{border-bottom:0}
-#mobnav a i{font-style:normal;color:var(--fg-4);font-size:11px}
-
-/* ── section scaffolding ────────────────────────────────────────── */
-section{position:relative;z-index:1}
-.sec{padding-block:clamp(64px,9vw,116px);border-top:1px solid var(--line)}
-.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:26px}
-.sec-idx{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--accent);letter-spacing:.08em}
-.sec-name{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--fg-3)}
-.sec-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line-2),transparent)}
-.h2{
-  font-weight:600;
-  font-size:clamp(1.6rem,3.4vw,2.35rem);line-height:1.15;letter-spacing:-.02em;
-  max-width:22ch;
+/* responsive */
+@media (max-width:1020px){
+  .nav-links{display:none}
+  .menu{display:block}
+  .kpi-grid{grid-template-columns:repeat(3,1fr)}
+  .kpi:nth-child(4){border-left:0}
+  .kpi:nth-child(n+4){border-top:1px solid var(--border)}
+  .products{grid-template-columns:1fr 1fr}
+  .mini-grid{grid-template-columns:repeat(2,1fr)}
+  .ux-grid{grid-template-columns:repeat(3,1fr)}
+  .exp{grid-template-columns:1fr;gap:18px}
 }
-.lead{margin-top:16px;color:var(--fg-2);font-size:17px;max-width:62ch}
-.sec-top{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:clamp(34px,5vw,58px)}
-@media(min-width:900px){
-  .sec-top{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:end}
-  .sec-top .lead{margin-top:0}
+@media (max-width:820px){
+  .hero{padding:56px 0 56px}
+  .hero .wrap{grid-template-columns:1fr;gap:40px}
+  .portrait{max-width:360px}
+  .case-cols{grid-template-columns:1fr}
+  .case-col,.case-col+.case-col{padding:20px 0 0;border-left:0}
+  .case-col+.case-col{margin-top:20px;border-top:1px solid var(--border)}
+  .about{grid-template-columns:1fr;gap:36px}
+  .about-photo{max-width:360px}
+  .stack,.creds{grid-template-columns:1fr}
+  .section{padding:72px 0}
 }
-
-/* ── hero ───────────────────────────────────────────────────────── */
-#hero{padding-top:clamp(104px,15vw,150px);padding-bottom:clamp(48px,7vw,84px)}
-.hero-grid{display:grid;grid-template-columns:1fr;gap:44px}
-@media(min-width:980px){
-  .hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .nav-right .btn-sm{display:none}
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .kpi{border-left:1px solid var(--border);border-top:1px solid var(--border)}
+  .kpi:nth-child(odd){border-left:0}
+  .kpi:nth-child(-n+2){border-top:0}
+  .kpi:nth-child(5){grid-column:1/-1}
+  .kpi{padding:18px 16px}
+  .kpi-num{font-size:24px}
+  .products,.mini-grid{grid-template-columns:1fr}
+  .ux-grid{grid-template-columns:1fr 1fr}
+  .case{padding:24px 20px}
+  .case h3{font-size:21px}
+  .exp{padding:22px 18px}
+  .hero-cta .btn{flex:1 1 auto;justify-content:center}
+  .contact-card{padding:48px 20px}
+  .contact-actions .btn{width:100%;justify-content:center}
+  .about-text p{font-size:17px}
 }
-.name{
-  font-weight:700;
-  font-size:clamp(2.6rem,8vw,5.2rem);line-height:.95;letter-spacing:-.045em;
-  margin-bottom:20px;
-}
-.name span{display:block}
-.role{
-  display:flex;flex-wrap:wrap;align-items:center;gap:10px;
-  font-family:var(--mono);font-size:13px;color:var(--fg-2);margin-bottom:24px;
-}
-.role .sep{color:var(--fg-4)}
-@media(max-width:600px){.role .sep{display:none}}
-.hero-copy{color:var(--fg-2);font-size:17px;max-width:52ch;margin-bottom:32px}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
-.btn{
-  display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border-radius:4px;
-  font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;
-  border:1px solid var(--line-2);color:var(--fg-2);background:var(--bg-2);
-  transition:color .22s,border-color .22s,background .22s,transform .22s;
-}
-.btn:hover{color:var(--fg);border-color:var(--line-3);background:var(--bg-3);transform:translateY(-1px)}
-.btn--primary{border-color:var(--accent-2);color:var(--accent);background:var(--accent-glow)}
-.btn--primary:hover{color:#050b18;background:var(--accent);border-color:var(--accent)}
-
-/* status strip */
-.strip{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  border-top:1px solid var(--line);margin-top:clamp(48px,7vw,76px);
-}
-@media(min-width:760px){.strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.strip div{padding:18px 0;border-bottom:1px solid var(--line)}
-@media(min-width:760px){
-  .strip div{padding:20px 22px;border-bottom:0;border-left:1px solid var(--line)}
-  .strip div:first-child{padding-left:0;border-left:0}
-}
-.strip dt{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-4);margin-bottom:7px}
-.strip dd{font-family:var(--mono);font-size:13px;color:var(--fg)}
-
-/* ── terminal / api console ─────────────────────────────────────── */
-.term{
-  border:1px solid var(--line-2);border-radius:7px;overflow:hidden;
-  background:linear-gradient(180deg,#0d1013,#0a0c0e);
-  box-shadow:0 30px 70px -34px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.014) inset;
-}
-.term-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);background:#0e1114}
-.term-bar b{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--fg-4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.term-bar .lat{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--fg-4);flex:none}
-.term-body{
-  padding:16px 16px 18px;font-family:var(--mono);font-size:12.5px;line-height:1.8;
-  min-height:396px;max-height:60vh;overflow:auto;tab-size:2;
-}
-.term-cmd{color:var(--fg-3);margin-bottom:12px;word-break:break-all}
-.term-cmd b{color:var(--accent);font-weight:500}
-.term-out{white-space:pre-wrap;word-break:break-word;color:var(--fg-4);margin:0}
-.term-meta{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line-2);color:var(--fg-4);font-size:11px}
-.j-key{color:var(--accent)}
-.j-str{color:var(--fg)}
-.j-num{color:var(--amber)}
-.j-bool{color:var(--blue)}
-.j-punc{color:var(--fg-4)}
-.term-chips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px;border-top:1px solid var(--line);background:#0a0c0e}
-.chip{
-  font-family:var(--mono);font-size:11px;color:var(--fg-3);
-  border:1px solid var(--line-2);border-radius:3px;padding:5px 9px;
-  transition:color .2s,border-color .2s,background .2s;
-}
-.chip:hover{color:var(--fg-2);border-color:var(--line-3)}
-.chip[aria-pressed="true"]{color:var(--accent);border-color:var(--accent-2);background:var(--accent-glow)}
-
-/* ── about ──────────────────────────────────────────────────────── */
-.about-grid{display:grid;grid-template-columns:1fr;gap:40px}
-@media(min-width:900px){.about-grid{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:56px;align-items:start}}
-.portrait{position:relative;max-width:300px}
-.portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:24% 45%;border-radius:4px;filter:grayscale(1) contrast(1.06) brightness(.88);transition:filter .6s var(--ease)}
-.portrait:hover img{filter:grayscale(.15) contrast(1.02) brightness(1)}
-.portrait::after{
-  content:"";position:absolute;inset:-9px;border:1px solid var(--line-2);border-radius:6px;pointer-events:none;
-}
-.portrait figcaption{
-  position:absolute;left:0;right:0;bottom:0;padding:12px 13px;
-  font-family:var(--mono);font-size:10.5px;color:var(--fg-2);
-  background:linear-gradient(0deg,rgba(8,9,10,.94),transparent);
-  display:flex;justify-content:space-between;gap:10px;border-radius:0 0 4px 4px;
-}
-.prose p{color:var(--fg-2);font-size:17px}
-.prose p + p{margin-top:18px}
-.prose strong{color:var(--fg);font-weight:500}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:34px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
-@media(min-width:640px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.facts div{background:var(--bg-2);padding:16px 15px}
-.facts dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--fg-4);margin-bottom:8px}
-.facts dd{font-family:var(--mono);font-size:12.5px;color:var(--fg);line-height:1.5}
-
-/* ── systems ────────────────────────────────────────────────────── */
-.diagram{
-  border:1px solid var(--line);border-radius:6px;background:var(--bg-2);
-  padding:clamp(14px,2.4vw,26px);overflow-x:auto;
-}
-.diagram svg{display:block;min-width:720px;width:100%;height:auto}
-@media(min-width:900px){.diagram-cap .scroll-hint{display:none}}
-.diagram-cap{
-  display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;
-  margin-top:16px;padding-top:14px;border-top:1px dashed var(--line-2);
-  font-family:var(--mono);font-size:11px;color:var(--fg-4);
-}
-.principles{display:grid;grid-template-columns:1fr;gap:1px;margin-top:34px;background:var(--line);border:1px solid var(--line);border-radius:5px;overflow:hidden}
-@media(min-width:680px){.principles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1040px){.principles{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.principles article{background:var(--bg-2);padding:24px 22px;transition:background .3s}
-.principles article:hover{background:var(--bg-3)}
-.principles h3{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg);margin-bottom:12px;display:flex;align-items:center;gap:9px}
-.principles h3 em{font-style:normal;color:var(--accent);font-size:11px}
-.principles p{color:var(--fg-3);font-size:14.5px;line-height:1.6}
-
-/* ── work ───────────────────────────────────────────────────────── */
-.tabs{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:5px;background:var(--bg-2);width:fit-content}
-.tab{
-  font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
-  color:var(--fg-3);padding:8px 15px;border-radius:3px;
-  display:flex;align-items:center;gap:8px;transition:color .2s,background .2s;
-}
-.tab i{font-style:normal;width:4px;height:4px;background:var(--line-3);border-radius:50%;transition:background .2s}
-.tab:hover{color:var(--fg-2)}
-.tab[aria-selected="true"]{color:var(--fg);background:var(--bg-4)}
-.tab[aria-selected="true"] i{background:var(--accent)}
-.panel[hidden]{display:none}
-.grid-work{display:grid;grid-template-columns:1fr;gap:26px}
-@media(min-width:820px){.grid-work{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-.proj{
-  display:flex;flex-direction:column;
-  border:1px solid var(--line);border-radius:5px;background:var(--bg-2);overflow:hidden;
-  transition:border-color .3s,transform .3s var(--ease),box-shadow .3s;
-}
-.proj:hover{border-color:var(--line-2);transform:translateY(-3px);box-shadow:0 22px 44px -30px rgba(0,0,0,.9)}
-.proj-media{position:relative;aspect-ratio:16/10;background:#0a0c0e;border-bottom:1px solid var(--line);overflow:hidden;cursor:zoom-in;width:100%}
-.proj-media img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.62) contrast(1.06);transition:filter .55s var(--ease),transform .7s var(--ease)}
-.proj:hover .proj-media img{filter:grayscale(0) brightness(.98);transform:scale(1.03)}
-.proj-media::after{
-  content:"⤢ expand";position:absolute;right:10px;bottom:10px;
-  font-family:var(--mono);font-size:10px;color:var(--fg-2);
-  background:rgba(8,9,10,.82);border:1px solid var(--line-2);border-radius:3px;
-  padding:3px 7px;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s;
-}
-.proj:hover .proj-media::after{opacity:1;transform:none}
-.proj-body{padding:22px;display:flex;flex-direction:column;flex:1}
-.proj-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:10px}
-.proj-head h3{font-size:17px;font-weight:600;letter-spacing:-.015em}
-.proj-head .ext{font-family:var(--mono);font-size:12px;color:var(--fg-4);transition:color .25s,transform .25s var(--ease);flex:none;margin-top:3px}
-.proj:hover .ext{color:var(--accent);transform:translate(2px,-2px)}
-.proj-body > p{color:var(--fg-3);font-size:14.5px;margin-bottom:18px}
-.proj-meta{margin-bottom:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.proj-meta > div{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:8px 0;font-family:var(--mono);font-size:11.5px}
-.proj-meta > div + div{border-top:1px solid var(--line)}
-.proj-meta dt{color:var(--fg-4);letter-spacing:.12em;text-transform:uppercase;font-size:10px;padding-top:2px}
-.proj-meta dd{color:var(--fg-2)}
-.flow{
-  font-family:var(--mono);font-size:11px;color:var(--fg-3);line-height:1.05;letter-spacing:0;
-  background:var(--bg);border:1px solid var(--line);border-radius:4px;
-  padding:14px 13px;margin-bottom:18px;overflow-x:auto;white-space:pre;
-}
-.flow b{color:var(--accent);font-weight:400}
-.proj-stats{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;
-  background:var(--line);border:1px solid var(--line);border-radius:4px;
-  overflow:hidden;margin-bottom:18px;
-}
-@media(min-width:520px){.proj-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.event-years > div{display:grid;grid-template-columns:1fr;gap:4px;padding:11px 0}
-@media(min-width:520px){.event-years > div{grid-template-columns:58px minmax(0,1fr);gap:20px;align-items:baseline}}
-.event-years > div + div{border-top:1px solid var(--line)}
-.event-years > div:first-child{padding-top:0}
-.event-years dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--accent)}
-.event-years dd span{display:block;font-family:var(--mono);font-size:12px;color:var(--fg-3);line-height:1.85}
-.proj-stats-note{
-  font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;
-  text-transform:uppercase;color:var(--fg-4);margin-bottom:9px;
-}
-.proj-stats--trio{grid-template-columns:repeat(3,minmax(0,1fr))}
-.proj-stats--trio dd{font-size:14px}
-.proj-stats > div{
-  background:var(--bg);padding:12px 13px;
-  /* labels wrap to different heights on narrow cards; keep the numbers on one line */
-  display:flex;flex-direction:column;justify-content:space-between;
-}
-.proj-stats dt{
-  font-family:var(--mono);font-size:9px;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--fg-4);margin-bottom:7px;
-}
-.proj-stats dd{font-family:var(--mono);font-size:15px;color:var(--accent)}
-.proj-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
-
-/* ── experience ─────────────────────────────────────────────────── */
-.timeline{position:relative}
-.xp{display:grid;grid-template-columns:1fr;gap:10px;padding:26px 0;border-top:1px solid var(--line);position:relative}
-.xp:last-child{border-bottom:1px solid var(--line)}
-@media(min-width:820px){
-  .xp{grid-template-columns:200px minmax(0,1fr);gap:40px;padding:30px 0 30px 26px}
-  .xp::before{
-    content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line);
-  }
-  .xp::after{
-    content:"";position:absolute;left:-3px;top:38px;width:7px;height:7px;border-radius:50%;
-    background:var(--bg);border:1px solid var(--line-3);transition:background .25s,border-color .25s;
-  }
-  .xp:hover::after{background:var(--accent);border-color:var(--accent)}
-  .xp:hover::before{background:linear-gradient(180deg,var(--accent-2),var(--line))}
-}
-.xp-when{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--fg-4);transition:color .25s;padding-top:3px}
-.xp:hover .xp-when{color:var(--accent)}
-.xp-role{font-size:17px;font-weight:600;letter-spacing:-.015em;margin-bottom:5px}
-.xp-org{font-family:var(--mono);font-size:12.5px;color:var(--fg-3);margin-bottom:14px}
-.xp ul li{position:relative;padding-left:19px;color:var(--fg-2);font-size:15px}
-.xp ul li + li{margin-top:7px}
-.xp ul li::before{content:"→";position:absolute;left:0;top:0;color:var(--fg-4);font-family:var(--mono);font-size:12px}
-.xp-now{
-  display:inline-flex;align-items:center;gap:7px;margin-left:10px;
-  font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--accent);border:1px solid var(--accent-2);background:var(--accent-glow);
-  border-radius:3px;padding:2px 7px;vertical-align:middle;
-}
-
-/* numbers pulled from the record, kept scannable */
-.stat{font-family:var(--mono);font-size:.94em;color:var(--accent)}
-
-/* one employer, several roles over time */
-.xp-track{margin-top:4px;border-left:1px solid var(--line);padding-left:20px}
-.xp-step{position:relative;padding:15px 0}
-.xp-step + .xp-step{border-top:1px dashed var(--line)}
-.xp-step::before{
-  content:"";position:absolute;left:-24px;top:22px;width:5px;height:5px;border-radius:50%;
-  background:var(--bg);border:1px solid var(--line-3);transition:background .25s,border-color .25s;
-}
-.xp-step:hover::before{background:var(--fg-3);border-color:var(--fg-3)}
-.xp-step.is-now::before{background:var(--accent);border-color:var(--accent)}
-.xp-step-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:9px}
-.xp-step-role{font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--fg)}
-.xp-step-kind{
-  font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--fg-4);border:1px solid var(--line-2);border-radius:2px;padding:1px 6px;
-}
-.xp-step-when{font-family:var(--mono);font-size:11px;color:var(--fg-4)}
-@media(min-width:640px){.xp-step-when{margin-left:auto}}
-.xp-intro{color:var(--fg-3);font-size:14px;margin:0 0 12px}
-.xp-tenure{
-  display:inline-block;margin-top:6px;font-family:var(--mono);font-size:10.5px;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--fg-4);
-}
-
-/* the before/after code comparison */
-.code-pair{display:grid;grid-template-columns:1fr;gap:20px}
-@media(min-width:960px){.code-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.code{
-  margin:0;padding:16px 18px;font-family:var(--mono);font-size:11.5px;line-height:1.7;
-  color:var(--fg-3);white-space:pre;overflow-x:auto;
-}
-.code b{color:var(--accent);font-weight:400}
-.code u{color:var(--amber);text-decoration:none}
-.term-bar .verdict{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.1em;flex:none}
-@media(max-width:640px){.term-bar .verdict{display:none}}
-.matrix dd.rule{display:block;color:var(--fg-2);font-size:14.5px;line-height:1.65}
-.matrix dd.rule strong{color:var(--fg);font-weight:500}
-.matrix dd.rule .mono{font-size:12.5px}
-.verdict--bad{color:var(--amber)}
-.verdict--good{color:var(--accent)}
-
-/* project card with no screenshot worth showing; show the mark instead */
-.proj-media--logo{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
-  /* a hair lighter than the mark's own ground, so the icon shape still reads */
-  background:#f2f1f0;cursor:default;
-  /* dimmed at rest like the screenshot cards; full colour on hover */
-  filter:grayscale(1) brightness(.78);
-  transition:filter .55s var(--ease);
-}
-.proj:hover .proj-media--logo{filter:none}
-/* the wordmark is an <img> inside .proj-media, so undo the screenshot treatment */
-.proj-media--logo img{
-  width:24%;min-width:72px;max-width:108px;height:auto;
-  object-fit:contain;filter:none;transform:none;
-}
-.proj:hover .proj-media--logo img{filter:none;transform:none}
-.proj-media--logo::after{content:none}
-.proj-media--logo svg{
-  width:auto;height:58%;display:block;
-  filter:drop-shadow(0 10px 24px rgba(0,0,0,.16));
-  transition:transform .5s var(--ease);
-}
-.proj:hover .proj-media--logo svg{transform:translateY(-3px) scale(1.05)}
-.proj-media--logo--dark{background:#121317}
-.proj-media--logo img.mark{width:auto;height:56%;max-width:none;border-radius:0}
-.proj-media--logo img.wordmark{width:34%;min-width:96px;max-width:150px}
-.proj-media--logo span{
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.26em;
-  text-transform:uppercase;color:#2d2d2d;opacity:.5;
-}
-
-/* ── stack matrix ───────────────────────────────────────────────── */
-.matrix{border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--bg-2)}
-.matrix > div{display:grid;grid-template-columns:1fr;gap:12px;padding:20px clamp(16px,2.4vw,24px)}
-.matrix > div + div{border-top:1px solid var(--line)}
-@media(min-width:760px){.matrix > div{grid-template-columns:190px minmax(0,1fr);gap:28px;align-items:start}}
-.matrix dt{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-3);padding-top:5px}
-.matrix dt em{font-style:normal;font-size:10px;color:var(--fg-4)}
-.matrix dd{display:flex;flex-wrap:wrap;gap:6px}
-
-/* ── education & credentials ────────────────────────────────────── */
-.cards{display:grid;grid-template-columns:1fr;gap:20px}
-@media(min-width:820px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.card{
-  border:1px solid var(--line);border-radius:5px;background:var(--bg-2);
-  padding:clamp(22px,3vw,30px);transition:border-color .3s,background .3s;
-}
-.card:hover{border-color:var(--line-2);background:var(--bg-3)}
-.card .when{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-4);margin-bottom:14px}
-.card h3{font-size:18px;font-weight:600;margin-bottom:6px;letter-spacing:-.015em}
-.card .sub{font-family:var(--mono);font-size:12px;color:var(--fg-3);margin-bottom:16px}
-.card > p{color:var(--fg-2);font-size:15px;margin-bottom:18px}
-.card ul li{position:relative;padding-left:18px;font-family:var(--mono);font-size:12px;color:var(--fg-3)}
-.card ul li + li{margin-top:6px}
-.card ul li::before{content:"·";position:absolute;left:4px;color:var(--fg-4)}
-.card--wide{grid-column:1/-1}
-
-.certs{display:grid;grid-template-columns:1fr;gap:20px}
-@media(min-width:700px){.certs{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.cert-media{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0a0c0e;border:1px solid var(--line);border-radius:4px;cursor:zoom-in;width:100%;margin-bottom:14px}
-.cert-media img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.68);transition:filter .5s,transform .6s var(--ease)}
-.cert:hover .cert-media img{filter:none;transform:scale(1.03)}
-.cert .when{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-4);margin-bottom:9px}
-.cert h3{font-size:15px;font-weight:500;line-height:1.45;letter-spacing:-.01em}
-
-.awards{border-top:1px solid var(--line)}
-.awards li{display:grid;grid-template-columns:1fr;gap:5px;padding:15px 0;border-bottom:1px solid var(--line);transition:background .25s}
-@media(min-width:820px){.awards li{grid-template-columns:120px minmax(0,1fr) 190px;gap:24px;align-items:baseline}}
-.awards li:hover{background:var(--bg-2)}
-.awards .yr{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--fg-4)}
-.awards .ttl{color:var(--fg);font-size:15px}
-.awards .ttl b{color:var(--accent);font-weight:500;font-family:var(--mono);font-size:12px;margin-right:8px}
-.awards .by{font-family:var(--mono);font-size:11.5px;color:var(--fg-3)}
-@media(min-width:820px){.awards .by{text-align:right}}
-
-/* ── contact ────────────────────────────────────────────────────── */
-.contact-grid{display:grid;grid-template-columns:1fr;gap:34px}
-@media(min-width:960px){.contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:52px;align-items:start}}
-.contact-hook{font-size:clamp(1.4rem,3.2vw,2.2rem);font-weight:600;line-height:1.3;letter-spacing:-.03em;margin-bottom:26px}
-.contact-hook b{color:var(--accent);font-weight:600}
-.links{border-top:1px solid var(--line)}
-.links a{
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding:17px 0;border-bottom:1px solid var(--line);transition:padding .3s var(--ease),border-color .3s;
-}
-.links a:hover{padding-inline:12px;border-bottom-color:var(--line-3)}
-.links .k{font-family:var(--mono);font-size:15px;color:var(--fg);transition:color .25s}
-.links a:hover .k{color:var(--accent)}
-.links .v{font-family:var(--mono);font-size:11.5px;color:var(--fg-4);display:flex;align-items:center;gap:9px;text-align:right}
-
-/* ── footer ─────────────────────────────────────────────────────── */
-footer{border-top:1px solid var(--line);padding-block:30px;position:relative;z-index:1}
-.foot{display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11.5px;color:var(--fg-4)}
-.foot a{transition:color .2s}
-.foot a:hover{color:var(--accent)}
-
-/* ── lightbox ───────────────────────────────────────────────────── */
-#lightbox{
-  position:fixed;inset:0;z-index:70;display:none;
-  align-items:center;justify-content:center;padding:clamp(16px,4vw,48px);
-  background:rgba(5,6,7,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-  opacity:0;transition:opacity .25s;
-}
-#lightbox.open{display:flex}
-#lightbox.shown{opacity:1}
-.lb-inner{max-width:1080px;width:100%;position:relative}
-.lb-frame{border:1px solid var(--line-2);border-radius:5px;overflow:hidden;background:var(--bg-2);transform:scale(.97);transition:transform .3s var(--ease)}
-#lightbox.shown .lb-frame{transform:none}
-.lb-frame img{width:100%;max-height:78vh;object-fit:contain;background:#050607}
-.lb-cap{display:flex;justify-content:space-between;gap:16px;padding:13px 16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px}
-.lb-close{position:absolute;top:-42px;right:0;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--fg-3);transition:color .2s}
-.lb-close:hover{color:var(--accent)}
-body.locked{overflow:hidden}
-
-/* ── responsive nav ─────────────────────────────────────────────── */
-@media(max-width:1023px){
-  nav.main,.hdr-status{display:none}
-  .burger{display:grid}
-}
-
-/* ── motion preferences ─────────────────────────────────────────── */
-@media(prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-  .rv{opacity:1;transform:none}
+  *,*::before,*::after{transition:none!important;animation:none!important}
 }
 </style>
 </head>
-
 <body>
-<div id="progress"></div>
 <a class="skip" href="#main">Skip to content</a>
 
-<header>
+<header class="nav">
   <div class="wrap">
-    <div class="hdr">
-      <a class="brand" href="#top" aria-label="Reza Juliandri, back to top">
-        <span class="brand-path">reza<b>.juliandri</b><span class="dim">/</span></span>
-      </a>
-
-      <nav class="main" aria-label="Sections">
-        <a href="#about"><i>01</i>about</a>
-        <a href="#systems"><i>02</i>systems</a>
-        <a href="#work"><i>03</i>work</a>
-        <a href="#experience"><i>04</i>experience</a>
-        <a href="#stack"><i>05</i>stack</a>
-        <a href="#contact"><i>08</i>contact</a>
-      </nav>
-
-      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobnav">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-          <path id="ic-open" d="M4 8h16M4 16h16"></path>
-          <path id="ic-close" d="M6 18 18 6M6 6l12 12" hidden></path>
-        </svg>
-      </button>
-    </div>
-  </div>
-  <div id="mobnav">
-    <div class="wrap">
-      <a href="#about"><span>about</span><i>01</i></a>
-      <a href="#systems"><span>systems</span><i>02</i></a>
-      <a href="#work"><span>work</span><i>03</i></a>
-      <a href="#experience"><span>experience</span><i>04</i></a>
-      <a href="#stack"><span>stack</span><i>05</i></a>
-      <a href="#education"><span>education</span><i>06</i></a>
-      <a href="#credentials"><span>credentials</span><i>07</i></a>
-      <a href="#contact"><span>contact</span><i>08</i></a>
+    <a class="brand" href="#top" aria-label="Reza Juliandri, back to top"><span class="brand-mark" aria-hidden="true">RJ</span>Reza Juliandri</a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#case-studies">Case studies</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-primary btn-sm" href="resume.pdf" download>Download resume</a>
+      <details class="menu">
+        <summary aria-label="Open menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+        <nav class="menu-panel" aria-label="Mobile">
+          <a href="#work">Work</a>
+          <a href="#case-studies">Case studies</a>
+          <a href="#experience">Experience</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+          <a href="resume.pdf" download>Download resume</a>
+        </nav>
+      </details>
     </div>
   </div>
 </header>
 
 <main id="main">
-<span id="top"></span>
 
-<!-- ══ HERO ═════════════════════════════════════════════════════ -->
-<section id="hero">
+<!-- HERO -->
+<section class="hero" id="top" aria-labelledby="hero-title">
   <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <h1 class="name rv" style="--d:60ms">
-          <span>Reza</span><span>Juliandri</span>
-        </h1>
-
-        <div class="role rv" style="--d:120ms">
-          <span>Senior Backend Engineer</span>
-          <span class="sep">/</span>
-          <span class="dim">backend · automation · machine learning</span>
-        </div>
-
-        <p class="hero-copy rv" style="--d:180ms">
-          I build the half of the product nobody sees: request handling, database
-          schemas, background jobs, and integrations that have to stay correct on the
-          worst day of the month. I've done it since 2018, now as senior backend engineer on
-          fraud and trust infrastructure at
-          <a class="ulink" href="https://www.kredibel.com" target="_blank" rel="noopener">Kredibel</a>,
-          and tech lead of Tunelab on the side.
-        </p>
-
-        <div class="hero-cta rv" style="--d:240ms">
-          <a class="btn btn--primary" href="#work"><span>./view-work</span><span>↓</span></a>
-          <a class="btn" href="#contact"><span>./say-hello</span><span>→</span></a>
-        </div>
+    <div>
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Senior Backend Engineer · Kredibel</p>
+      <h1 id="hero-title">I build the backends that keep fraud and trust platforms running.</h1>
+      <p class="sub">Backend engineer at Kredibel since 2018, now senior. I run its production infrastructure and PostgreSQL, and co-founded Tunelab, maker of Nada.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#case-studies">See case studies</a>
+        <a class="btn" href="resume.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Download resume</a>
+        <a class="link-arrow" href="#contact">Get in touch <span aria-hidden="true">→</span></a>
       </div>
-
-      <!-- interactive console -->
-      <div class="term rv" style="--d:300ms" aria-label="Interactive API console">
-        <div class="term-bar">
-          <b>rezajuliandri.my.id/api</b>
-          <span class="lat" id="lat">·</span>
-        </div>
-        <div class="term-body" id="termBody">
-          <p class="term-cmd"><b>curl -s https://rezajuliandri.my.id/me</b></p>
-          <pre class="term-out" id="termOut"></pre>
-          <p class="term-meta" id="termMeta"></p>
-        </div>
-        <div class="term-chips" role="group" aria-label="Try an endpoint">
-          <button class="chip" data-ep="me" aria-pressed="true">GET /me.json</button>
-          <button class="chip" data-ep="stack" aria-pressed="false">GET /stack.json</button>
-          <button class="chip" data-ep="work" aria-pressed="false">GET /work.json</button>
-          <button class="chip" data-ep="now" aria-pressed="false">now (local)</button>
-        </div>
-      </div>
+      <p class="currently"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Currently: Kredibel · Tunelab · NgideIn · Anadex · based in Tangerang, Indonesia (UTC+7)</span></p>
     </div>
-
-    <dl class="strip rv" style="--d:360ms">
-      <div><dt>currently</dt><dd>Kredibel · Tunelab · Anadex</dd></div>
-      <div><dt>based in</dt><dd id="clock">Tangerang, ID</dd></div>
-      <div><dt>shipping since</dt><dd>2018</dd></div>
-      <div><dt>writes</dt><dd>PHP · TypeScript · Swift</dd></div>
-    </dl>
-  </div>
-</section>
-
-<!-- ══ 01 ABOUT ═════════════════════════════════════════════════ -->
-<section id="about" class="sec">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="sec-idx">01</span><span class="sec-name">about</span><span class="sec-rule"></span>
-    </div>
-    <div class="sec-top">
-      <h2 class="h2 rv">The unglamorous half of the product.</h2>
-      <p class="lead rv" style="--d:60ms">
-        Nobody opens an app to admire a well-normalised schema. They open it because
-        the thing loaded, the number was right, and the request they sent last night
-        actually went through.
-      </p>
-    </div>
-
-    <div class="about-grid">
-      <figure class="portrait rv">
-        <img src="about.jpg" alt="Reza Juliandri" loading="lazy" decoding="async" width="600" height="750">
-        <figcaption><span>reza juliandri</span><span class="dim">tangerang, id</span></figcaption>
-      </figure>
-
-      <div class="prose rv" style="--d:80ms">
-        <p>
-          I work on the parts of software most users never see but rely on every day:
-          REST APIs, automation pipelines, database performance, and the glue that
-          keeps data flowing reliably between services.
-        </p>
-        <p>
-          I've been at <strong>Kredibel</strong> since 2018, working on fraud and online
-          trust for an audience in the millions. I started part-time as a software
-          engineer and I'm now senior backend engineer. Most of my time goes to relational
-          data modelling, API design, query and index tuning, auth and token handling,
-          and drawing boundaries between systems so that one team's bad day doesn't
-          become everyone's.
-        </p>
-        <p>
-          Since late 2025 I've also been co-founder and tech lead at
-          <strong>Tunelab</strong>, building <strong>Nada</strong>, which is where I get to
-          own the whole stack: a provider-agnostic sync layer, and the analytics, email,
-          and content infrastructure behind it, all running on Cloudflare Workers. Along the way I've
-          interned on the financial services team at <strong>Traveloka</strong> and built
-          an English assessment platform for the Indonesian civil aviation academy at
-          <strong>Arxist</strong>.
-        </p>
-        <p>
-          I also teach, across three programs: <strong>Bangkit Academy</strong>, a joint
-          program from Google, GoTo, and Traveloka, plus <strong>Tempa</strong> and
-          <strong>Asah</strong>, both led by <strong>Dicoding</strong>. Well over a hundred
-          students in mobile and backend development so far, which is the fastest way I
-          know to find out whether you actually understand something.
-        </p>
-
-        <dl class="facts">
-          <div><dt>based in</dt><dd>Tangerang,<br>Indonesia</dd></div>
-          <div><dt>focus</dt><dd>Backend<br>Automation<br>Machine learning</dd></div>
-          <div><dt>writes</dt><dd>PHP<br>TypeScript<br>Swift</dd></div>
-          <div><dt>backend</dt><dd>since 2018</dd></div>
-        </dl>
-      </div>
+    <div class="portrait">
+      <img src="profile.jpg" alt="Portrait of Reza Juliandri" width="480" height="600">
     </div>
   </div>
 </section>
 
-<!-- ══ 02 SYSTEMS ═══════════════════════════════════════════════ -->
-<section id="systems" class="sec">
+<!-- KPIs -->
+<section class="kpis" aria-label="Key numbers">
   <div class="wrap">
-    <div class="sec-head rv">
-      <span class="sec-idx">02</span><span class="sec-name">systems</span><span class="sec-rule"></span>
-    </div>
-    <div class="sec-top">
-      <h2 class="h2 rv">How I usually build.</h2>
-      <p class="lead rv" style="--d:60ms">
-        Two shapes I keep coming back to. One sits on servers behind Nginx, with Laravel
-        doing the work and PostgreSQL and Redis behind it. The other lives entirely on
-        Cloudflare's edge. Different tools, same job.
-      </p>
-    </div>
-
-    <div class="diagram rv" role="img"
-         aria-label="A server-side shape: a mobile app, an internal system and a web client all arrive through Nginx. Nginx routes to a Laravel API that serves authentication and mobile data, to a separate Laravel web monolith, and to a Python Flask service that handles scraping. Both Laravel applications read and write PostgreSQL and use Redis as a cache. Long-running services are supervised by systemd.">
-      <svg viewBox="0 0 942 392" font-family="'JetBrains Mono',ui-monospace,monospace" aria-hidden="true">
-        <defs>
-          <marker id="ah" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" fill="#394247"/>
-          </marker>
-          <marker id="ahA" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" fill="#2f5896"/>
-          </marker>
-        </defs>
-
-        <g font-size="9.5" letter-spacing="2.2" fill="#4a5155">
-          <text x="20" y="18">CLIENTS</text>
-          <text x="232" y="18">EDGE</text>
-          <text x="430" y="18">APPLICATION</text>
-          <text x="740" y="18">DATA</text>
-        </g>
-
-        <g fill="none" stroke="#272d31" stroke-width="1.25">
-          <path d="M170,64 H200"/><path d="M170,124 H200"/><path d="M170,184 H200"/>
-          <path d="M200,64 V184"/>
-          <path d="M200,124 H226" marker-end="url(#ah)"/>
-          <path d="M382,124 H406"/>
-          <path d="M406,74 V264"/>
-          <path d="M406,74 H424" marker-end="url(#ah)"/>
-          <path d="M406,174 H424" marker-end="url(#ah)"/>
-          <path d="M406,264 H424" marker-end="url(#ah)"/>
-        </g>
-        <g fill="none" stroke="#2f5896" stroke-width="1.25">
-          <path d="M642,74 H690"/>
-          <path d="M642,174 H690"/>
-          <path d="M690,74 V180"/>
-          <path d="M690,90 H734" marker-end="url(#ahA)"/>
-          <path d="M690,180 H734" marker-end="url(#ahA)"/>
-        </g>
-
-        <g fill="#111417" stroke="#272d31" stroke-width="1">
-          <rect x="20" y="40" width="150" height="48" rx="3"/>
-          <rect x="20" y="100" width="150" height="48" rx="3"/>
-          <rect x="20" y="160" width="150" height="48" rx="3"/>
-        </g>
-        <g font-size="11" fill="#a3acb0" letter-spacing="1">
-          <text x="34" y="69">MOBILE APP</text>
-          <text x="34" y="129">INTERNAL SYS</text>
-          <text x="34" y="189">WEB</text>
-        </g>
-
-        <rect x="232" y="88" width="150" height="72" rx="3" fill="#111417" stroke="#272d31"/>
-        <text x="246" y="120" font-size="11" fill="#a3acb0" letter-spacing="1">NGINX</text>
-        <text x="246" y="140" font-size="10" fill="#4a5155">reverse proxy</text>
-
-        <rect x="430" y="40" width="212" height="68" rx="3" fill="rgba(91,141,239,.06)" stroke="#2f5896"/>
-        <text x="444" y="64" font-size="12" fill="#5b8def" letter-spacing="1.2">LARAVEL API</text>
-        <g font-size="10" fill="#4a5155">
-          <text x="444" y="83">authentication</text>
-          <text x="444" y="99">mobile &#183; internal data</text>
-        </g>
-
-        <rect x="430" y="140" width="212" height="68" rx="3" fill="rgba(91,141,239,.06)" stroke="#2f5896"/>
-        <text x="444" y="164" font-size="12" fill="#5b8def" letter-spacing="1.2">WEB MONOLITH</text>
-        <g font-size="10" fill="#4a5155">
-          <text x="444" y="183">laravel</text>
-        </g>
-
-        <rect x="430" y="230" width="212" height="68" rx="3" fill="#111417" stroke="#272d31"/>
-        <text x="444" y="254" font-size="11" fill="#a3acb0" letter-spacing="1">SCRAPING API</text>
-        <g font-size="10" fill="#4a5155">
-          <text x="444" y="273">python &#183; flask</text>
-        </g>
-
-        <g fill="#111417" stroke="#272d31" stroke-width="1">
-          <rect x="738" y="60" width="184" height="60" rx="3"/>
-          <rect x="738" y="150" width="184" height="60" rx="3"/>
-        </g>
-        <g font-size="11" fill="#a3acb0" letter-spacing="1">
-          <text x="752" y="88">POSTGRESQL</text>
-          <text x="752" y="178">REDIS</text>
-        </g>
-        <g font-size="10" fill="#4a5155">
-          <text x="752" y="106">primary store</text>
-          <text x="752" y="196">cache</text>
-        </g>
-
-        <rect x="20" y="330" width="902" height="44" rx="3" fill="none" stroke="#272d31" stroke-dasharray="3 4"/>
-        <text x="36" y="357" font-size="10.5" fill="#5b8def" letter-spacing="1.6">SYSTEMD</text>
-        <text x="126" y="357" font-size="10.5" fill="#4a5155">supervises the long-running services that must not die with a request</text>
-      </svg>
-    </div>
-    <div class="diagram-cap rv">
-      <span>fig. 01 &#183; the server-side shape</span>
-      <span class="scroll-hint">scroll horizontally on small screens &rarr;</span>
-    </div>
-
-    <div class="diagram rv" role="img" style="margin-top:26px"
-         aria-label="An edge shape: an iOS app calls an API running on a Cloudflare Worker built with Hono. That worker uses D1 as its database, KV as cache, R2 for blob storage, Queues for slow work, and Cloudflare Email for both sending and receiving mail.">
-      <svg viewBox="0 0 942 356" font-family="'JetBrains Mono',ui-monospace,monospace" aria-hidden="true">
-        <g font-size="9.5" letter-spacing="2.2" fill="#4a5155">
-          <text x="20" y="18">CLIENT</text>
-          <text x="290" y="18">EDGE COMPUTE</text>
-          <text x="640" y="18">CLOUDFLARE PLATFORM</text>
-        </g>
-
-        <g fill="none" stroke="#272d31" stroke-width="1.25">
-          <path d="M210,183 H284" marker-end="url(#ah)"/>
-          <path d="M520,183 H580"/>
-        </g>
-        <g fill="none" stroke="#2f5896" stroke-width="1.25">
-          <path d="M580,59 V307"/>
-          <path d="M580,59 H634" marker-end="url(#ahA)"/>
-          <path d="M580,121 H634" marker-end="url(#ahA)"/>
-          <path d="M580,183 H634" marker-end="url(#ahA)"/>
-          <path d="M580,245 H634" marker-end="url(#ahA)"/>
-          <path d="M580,307 H634" marker-end="url(#ahA)"/>
-        </g>
-
-        <rect x="20" y="151" width="190" height="64" rx="3" fill="#111417" stroke="#272d31"/>
-        <text x="34" y="180" font-size="11" fill="#a3acb0" letter-spacing="1">iOS APP</text>
-        <text x="34" y="199" font-size="10" fill="#4a5155">swift &#183; swiftui</text>
-
-        <rect x="290" y="143" width="230" height="80" rx="3" fill="rgba(91,141,239,.06)" stroke="#2f5896"/>
-        <text x="304" y="172" font-size="12" fill="#5b8def" letter-spacing="1.2">WORKER API</text>
-        <g font-size="10" fill="#4a5155">
-          <text x="304" y="191">hono</text>
-          <text x="304" y="207">sync layer &#183; rest</text>
-        </g>
-
-        <g fill="#111417" stroke="#272d31" stroke-width="1">
-          <rect x="638" y="34" width="284" height="50" rx="3"/>
-          <rect x="638" y="96" width="284" height="50" rx="3"/>
-          <rect x="638" y="158" width="284" height="50" rx="3"/>
-          <rect x="638" y="220" width="284" height="50" rx="3"/>
-          <rect x="638" y="282" width="284" height="50" rx="3"/>
-        </g>
-        <g font-size="11" fill="#a3acb0" letter-spacing="1">
-          <text x="652" y="64">D1</text>
-          <text x="652" y="126">KV</text>
-          <text x="652" y="188">R2</text>
-          <text x="652" y="250">QUEUES</text>
-          <text x="652" y="312">EMAIL</text>
-        </g>
-        <g font-size="10" fill="#4a5155">
-          <text x="742" y="64">database</text>
-          <text x="742" y="126">cache</text>
-          <text x="742" y="188">blob storage</text>
-          <text x="742" y="250">work that takes a while</text>
-          <text x="742" y="312">sending and receiving</text>
-        </g>
-      </svg>
-    </div>
-    <div class="diagram-cap rv">
-      <span>fig. 02 &#183; the edge shape</span>
-      <span class="scroll-hint">scroll horizontally on small screens &rarr;</span>
-    </div>
-
-    <div class="principles">
-      <article class="rv"><h3><em>01</em>Loose coupling</h3>
-        <p>Every API gets built as decoupled as I can manage. Some land on a clean architecture, others on a plain layered one, but a controller never learns how the data is stored.</p></article>
-      <article class="rv" style="--d:70ms"><h3><em>02</em>Migrations</h3>
-        <p>Schema changes land next to live feature work, so every one ships with a migration strategy and a cutover safeguard. Normalising profile and watchlist data meant reshaping tables without asking the team to stop.</p></article>
-      <article class="rv" style="--d:140ms"><h3><em>03</em>Auth &amp; errors</h3>
-        <p>The failure path gets the same care as the happy path. JWT handling, refresh token rotation, and masked errors, so that a stack trace never turns into a disclosure.</p></article>
-      <article class="rv" style="--d:210ms"><h3><em>04</em>Coverage</h3>
-        <p>Controller tests and <span class="stat">80%+</span> automated coverage are not a badge; they are what makes shipping continuously survivable. Regressions should be caught by the suite, not by users.</p></article>
-    </div>
-
-    <div class="sec-head rv" style="margin-top:72px">
-      <span class="sec-idx">02.1</span><span class="sec-name">code</span><span class="sec-rule"></span>
-    </div>
-    <div class="sec-top">
-      <h2 class="h2 rv">What I mean by clean.</h2>
-      <p class="lead rv" style="--d:60ms">
-        Not a style guide about brace placement. A standard about cognitive load: one
-        responsibility per function, one level of abstraction, and nothing left for the
-        person reading it in six months to hold in their head. Same rules in review as in
-        my own branches.
-      </p>
-    </div>
-
-    <div class="code-pair">
-      <div class="term rv">
-        <div class="term-bar"><b>before</b>
-          <span class="verdict verdict--bad">5 levels deep &#183; does five things</span></div>
-<pre class="code">public function <u>handle</u>($request)
-{
-    if ($request-&gt;has('email')) {
-        $user = User::where('email', $request-&gt;email)-&gt;first();
-        if ($user) {
-            if ($user-&gt;status === 'active') {
-                $rows = [];
-                foreach ($user-&gt;accounts as $account) {
-                    if ($account-&gt;verified_at !== null) {
-                        $rows[] = ['id' =&gt; $account-&gt;id];
-                    }
-                }
-                return response()-&gt;json($rows);
-            }
-        }
-    }
-
-    return response()-&gt;json(['error' =&gt; 'not found'], 404);
-}</pre>
-      </div>
-
-      <div class="term rv" style="--d:70ms">
-        <div class="term-bar"><b>after</b>
-          <span class="verdict verdict--good">1 level &#183; needs no comment</span></div>
-<pre class="code">public function <b>verifiedAccounts</b>(Request $request): JsonResponse
-{
-    $user = $this-&gt;users-&gt;<b>activeByEmail</b>($request-&gt;email);
-
-    if (! $user) {
-        return $this-&gt;<b>accountNotFound</b>();
-    }
-
-    return response()-&gt;json(
-        $this-&gt;accounts-&gt;<b>verifiedFor</b>($user)
-    );
-}</pre>
-      </div>
-    </div>
-
-    <dl class="matrix rv" style="margin-top:24px">
-      <div>
-        <dt>abstraction</dt>
-        <dd class="rule">One level per function. A function says <strong>what</strong> happens; the ones it calls say <strong>how</strong>. No reader should have to change altitude mid-function.</dd>
-      </div>
-      <div>
-        <dt>length</dt>
-        <dd class="rule">Under <span class="stat">20</span> lines. Past <span class="stat">30</span> it is not a long function, it is several functions sharing a name.</dd>
-      </div>
-      <div>
-        <dt>nesting</dt>
-        <dd class="rule">One level preferred, <span class="stat">3</span> is the ceiling. Guard clauses and early returns instead of an if/else staircase.</dd>
-      </div>
-      <div>
-        <dt>naming</dt>
-        <dd class="rule">Names carry intent. No <span class="mono dim">handle</span>, <span class="mono dim">process</span>, <span class="mono dim">manager</span>, <span class="mono dim">util</span>, and no abbreviations that save four characters and cost a lookup.</dd>
-      </div>
-      <div>
-        <dt>conditionals</dt>
-        <dd class="rule">A boolean expression nobody can read becomes a function with a name that reads. <span class="mono dim">if (shouldRetryRequest($response))</span>, not four operators in a row.</dd>
-      </div>
-      <div>
-        <dt>comments</dt>
-        <dd class="rule">A comment explaining <strong>what</strong> the code does is a naming bug. Comments earn their place only for rationale, constraints, and decisions the code cannot state.</dd>
-      </div>
-      <div>
-        <dt>dependencies</dt>
-        <dd class="rule">They point inward. Domain logic never reaches out to infrastructure; transport, persistence, and presentation stay on their own side of the line.</dd>
-      </div>
-      <div>
-        <dt>the test</dt>
-        <dd class="rule">A top-level function should be understandable in <span class="stat">15</span> seconds without opening a single helper. If it is not, I extract before I ship.</dd>
-      </div>
-    </dl>
+    <ul class="kpi-grid" style="list-style:none">
+      <li class="kpi"><div class="kpi-num">Since 2018</div><div class="kpi-label">building Kredibel's backend</div></li>
+      <li class="kpi"><div class="kpi-num">Millions</div><div class="kpi-label">API requests per month</div></li>
+      <li class="kpi"><div class="kpi-num">99.9%</div><div class="kpi-label">uptime, p95 under 500&nbsp;ms</div></li>
+      <li class="kpi"><div class="kpi-num">50 GB+</div><div class="kpi-label">PostgreSQL with cross-region replicas</div></li>
+      <li class="kpi"><div class="kpi-num">2,400+</div><div class="kpi-label">registered users on Nada</div></li>
+    </ul>
+    <p class="footnote">Kredibel platform totals: 283k+ scam reports, 177k+ blacklisted entries, Rp424.6B+ in losses avoided (published on kredibel.com).</p>
   </div>
 </section>
 
-<!-- ══ 03 WORK ══════════════════════════════════════════════════ -->
-<section id="work" class="sec">
+<!-- CASE STUDIES -->
+<section class="band section" id="case-studies" aria-labelledby="cs-title">
   <div class="wrap">
-    <div class="sec-head rv">
-      <span class="sec-idx">03</span><span class="sec-name">work</span><span class="sec-rule"></span>
+    <div class="section-head">
+      <p class="kicker">How I work</p>
+      <h2 id="cs-title">Case studies</h2>
     </div>
-    <div class="sec-top">
-      <h2 class="h2 rv">Selected projects.</h2>
-      <p class="lead rv" style="--d:60ms">
-        Backend work photographs badly, so the screenshots are the least interesting part;
-        the stack and the shape underneath each one are the point. Click any image to
-        enlarge it.
-      </p>
-    </div>
+    <div class="cases">
 
-    <div class="tabs rv" role="tablist" aria-label="Project category" style="margin-bottom:34px">
-      <button class="tab" role="tab" id="tab-sw" aria-controls="panel-sw" aria-selected="true" data-panel="panel-sw"><i></i>Software</button>
-      <button class="tab" role="tab" id="tab-ux" aria-controls="panel-ux" aria-selected="false" data-panel="panel-ux"><i></i>Design &amp; UX</button>
-    </div>
+      <article class="card case">
+        <div class="case-top">
+          <div><p class="case-num">01</p><h3>Moving production to new infrastructure</h3></div>
+          <span class="case-tag">Kredibel · 2026</span>
+        </div>
+        <div class="case-cols">
+          <div class="case-col"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>Context</h4><p>Kredibel serves millions of requests a month for consumers and businesses checking for fraud. The company decided to move production to new infrastructure, and I ran the migration.</p></div>
+          <div class="case-col"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>What I did</h4><p>Moved the production stack over and set up PostgreSQL (50 GB+) with cross-region replicas. Built disaster recovery with tested restores and encrypted backups on Cloudflare R2, and monitoring on Grafana, Prometheus and Loki with 23 alert rules.</p></div>
+          <div class="case-col outcome"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Outcome</h4><p>Today the platform runs at 99.9% uptime with p95 latency under 500 ms, with backups we have actually restored from.</p></div>
+        </div>
+        <ul class="chips" aria-label="Technologies">
+          <li class="chip">PostgreSQL</li><li class="chip">Laravel</li><li class="chip">Cloudflare R2</li><li class="chip">Grafana</li><li class="chip">Prometheus</li><li class="chip">Loki</li><li class="chip">Nginx</li>
+        </ul>
+      </article>
 
-    <div class="panel" id="panel-sw" role="tabpanel" aria-labelledby="tab-sw">
-      <div class="grid-work">
+      <article class="card case">
+        <div class="case-top">
+          <div><p class="case-num">02</p><h3>From microservices back to a monolith</h3></div>
+          <span class="case-tag">Kredibel · 2018 → 2023</span>
+        </div>
+        <div class="case-cols">
+          <div class="case-col"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>Context</h4><p>In 2018 I designed Kredibel's original backend as Lumen microservices (auth, API, bank, admin, log, mobile) on a shared core with one JSON response and error standard.</p></div>
+          <div class="case-col"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>What I did</h4><p>By 2023 the overhead of running many services outweighed the benefits for a small team. I decided to consolidate them into a single Laravel app and led the kredibel.com rebuild, moving the site from kredibel.co.id to kredibel.com.</p></div>
+          <div class="case-col outcome"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Outcome</h4><p>One codebase to deploy, monitor and reason about, and less operational overhead for the team. Architecture should fit the team that runs it.</p></div>
+        </div>
+        <ul class="chips" aria-label="Technologies">
+          <li class="chip">Laravel</li><li class="chip">Lumen</li><li class="chip">PostgreSQL</li><li class="chip">Redis</li>
+        </ul>
+      </article>
 
-        <article class="proj rv">
-          <button class="proj-media" data-img="projects/Kredibel.jpg" data-title="Kredibel · fraud &amp; trust platform" aria-label="Enlarge Kredibel screenshot">
-            <img src="projects/Kredibel.jpg" alt="Kredibel" loading="lazy" decoding="async">
-          </button>
-          <div class="proj-body">
-            <div class="proj-head">
-              <h3><a class="ulink" href="https://www.kredibel.com" target="_blank" rel="noopener">Kredibel</a></h3>
-              <span class="ext">↗</span>
-            </div>
-            <p>A fraud and trust platform helping Indonesian consumers avoid scams, and helping businesses onboard verified users in line with regulation.</p>
-            <p class="proj-stats-note">platform totals, published on kredibel.com</p>
-            <dl class="proj-stats proj-stats--trio">
-              <div><dt>scam reports</dt><dd>283,099+</dd></div>
-              <div><dt>blacklisted</dt><dd>177,910+</dd></div>
-              <div><dt>losses since 2018</dt><dd>Rp424.6B+</dd></div>
-            </dl>
-            <dl class="proj-meta">
-              <div><dt>role</dt><dd>Senior Backend Engineer</dd></div>
-              <div><dt>years</dt><dd>2018 – present</dd></div>
-              <div><dt>scope</dt><dd>API design · infra migration · PostgreSQL replication · disaster recovery · monitoring</dd></div>
-            </dl>
-            <div class="flow">mobile · internal · web ─▶ nginx ─┬─▶ <b>laravel</b> ─▶ postgresql · redis
-                                  └─▶ <b>flask</b> · scraping</div>
-            <div class="proj-tags">
-              <span class="tag tag--hi">Laravel</span><span class="tag tag--hi">Lumen</span><span class="tag tag--hi">PostgreSQL</span>
-              <span class="tag">Python</span><span class="tag">Flask</span>
-              <span class="tag">Redis</span><span class="tag">Nginx</span><span class="tag">Grafana</span><span class="tag">Filament</span>
-            </div>
-          </div>
-        </article>
+      <article class="card case">
+        <div class="case-top">
+          <div><p class="case-num">03</p><h3>Offline-first sync for Nada</h3></div>
+          <span class="case-tag">Tunelab · 2025 → now</span>
+        </div>
+        <div class="case-cols">
+          <div class="case-col"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>Context</h4><p>Nada is an iOS app that turns humming into music. Users create on the go, often offline, across devices.</p></div>
+          <div class="case-col"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>What I did</h4><p>Built a provider-agnostic sync layer decoupled from CloudKit, with offline queueing, cursor-based sync state and conflict resolution, on a backend running on Cloudflare Workers (Hono, D1, KV, R2, Queues).</p></div>
+          <div class="case-col outcome"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Outcome</h4><p>2,400+ registered users, 2,700+ App Store downloads and 7,000+ tracks created. Incubated by the Apple Developer Institute for Entrepreneurship (Catalyst Program, 2026).</p></div>
+        </div>
+        <ul class="chips" aria-label="Technologies">
+          <li class="chip">Swift</li><li class="chip">SwiftUI</li><li class="chip">Hono</li><li class="chip">Cloudflare Workers</li><li class="chip">D1</li><li class="chip">R2</li>
+        </ul>
+      </article>
 
-        <article class="proj rv" style="--d:70ms">
-          <div class="proj-media proj-media--logo">
-            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect width="36" height="36" rx="6.87238" fill="#E9E8E8"/>
-              <g clip-path="url(#nada-clip)">
-                <rect x="4.83984" y="4.83984" width="26.3163" height="26.3163" rx="6.87238" fill="#E9E8E8"/>
-                <path d="M17.998 31.1561C25.265 31.1561 31.1561 25.265 31.1561 17.998C31.1561 10.7309 25.265 4.83984 17.998 4.83984C10.7309 4.83984 4.83984 10.7309 4.83984 17.998C4.83984 25.265 10.7309 31.1561 17.998 31.1561Z" fill="#2D2D2D"/>
-                <path d="M17.9984 23.8717C21.2432 23.8717 23.8737 21.2413 23.8737 17.9964C23.8737 14.7516 21.2432 12.1211 17.9984 12.1211C14.7535 12.1211 12.123 14.7516 12.123 17.9964C12.123 21.2413 14.7535 23.8717 17.9984 23.8717Z" fill="white"/>
-                <path d="M25.5435 25.3605C26.4229 25.3605 27.1359 24.6475 27.1359 23.7681C27.1359 22.8887 26.4229 22.1758 25.5435 22.1758C24.6641 22.1758 23.9512 22.8887 23.9512 23.7681C23.9512 24.6475 24.6641 25.3605 25.5435 25.3605Z" fill="#F15B22"/>
-              </g>
-              <defs><clipPath id="nada-clip"><rect x="4.83984" y="4.83984" width="26.3163" height="26.3163" rx="6.87238" fill="white"/></clipPath></defs>
-            </svg>
-            <img src="projects/nada-wordmark.svg" alt="Nada" width="86" height="26">
-          </div>
-          <div class="proj-body">
-            <div class="proj-head">
-              <h3><a class="ulink" href="https://tunelab.id/nada" target="_blank" rel="noopener">Nada</a> <span class="dim">by Tunelab</span></h3>
-              <span class="ext">↗</span>
-            </div>
-            <p>The product I co-founded and lead the engineering for: composing music by humming. Sync is offline-first and provider-agnostic, decoupled from CloudKit, with offline queueing, cursor-based sync state, and conflict resolution. Incubated by the Apple Developer Institute for Entrepreneurship (Catalyst Program, 2026).</p>
-            <p class="proj-stats-note">product totals to date</p>
-            <dl class="proj-stats proj-stats--trio">
-              <div><dt>registered</dt><dd>2,400+</dd></div>
-              <div><dt>app store downloads</dt><dd>2,700+</dd></div>
-              <div><dt>tracks created</dt><dd>7,000+</dd></div>
-            </dl>
-            <dl class="proj-meta">
-              <div><dt>role</dt><dd>Co-Founder · Tech Lead</dd></div>
-              <div><dt>years</dt><dd>Nov 2025 – present</dd></div>
-              <div><dt>scope</dt><dd>Sync architecture · analytics · email &amp; content infra</dd></div>
-            </dl>
-            <div class="flow">ios (swiftui) ─▶ <b>worker</b> (hono) ─┬─▶ D1 · KV
-                                └─▶ R2 · Queues · Email</div>
-            <div class="proj-tags">
-              <span class="tag tag--hi">SwiftUI</span><span class="tag tag--hi">Hono</span>
-              <span class="tag">Cloudflare Workers</span><span class="tag">D1</span><span class="tag">KV</span>
-              <span class="tag">R2</span><span class="tag">Queues</span><span class="tag">Email</span>
-              <span class="tag">React</span><span class="tag">RevenueCat</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="proj rv" style="--d:140ms">
-          <div class="proj-media proj-media--logo proj-media--logo--dark">
-            <img class="mark" src="projects/anadex-icon.png" alt="" width="512" height="512" loading="lazy" decoding="async">
-            <img class="wordmark" src="projects/anadex-wordmark.png" alt="Anadex" width="680" height="183" loading="lazy" decoding="async">
-          </div>
-          <div class="proj-body">
-            <div class="proj-head">
-              <h3><a class="ulink" href="https://anadex.id" target="_blank" rel="noopener">Anadex</a></h3>
-              <span class="ext">↗</span>
-            </div>
-            <p>A companion app for arcade trading card collectors: catalogue what you own, scan a barcode to log it, and keep a record of every session. Built and shipped alone, from the Cloudflare backend to the Android client, with a payment gateway live in production on an approved merchant account.</p>
-            <p class="proj-stats-note">product totals, two months in</p>
-            <dl class="proj-stats">
-              <div><dt>users</dt><dd>191</dd></div>
-              <div><dt>active 7d</dt><dd>15</dd></div>
-              <div><dt>cards catalogued</dt><dd>1,461</dd></div>
-              <div><dt>scans</dt><dd>419</dd></div>
-            </dl>
-            <dl class="proj-meta">
-              <div><dt>role</dt><dd>Founder · sole engineer</dd></div>
-              <div><dt>years</dt><dd>Jun 2026 – present</dd></div>
-              <div><dt>scope</dt><dd>Sequence alignment · barcode scanning · live payments · Android client</dd></div>
-            </dl>
-            <div class="flow">web · android ─▶ <b>worker</b> (hono) ─┬─▶ D1 · R2
-                                └─▶ oauth · payments</div>
-            <div class="proj-tags">
-              <span class="tag tag--hi">Cloudflare Workers</span><span class="tag tag--hi">Hono</span><span class="tag tag--hi">Kotlin</span>
-              <span class="tag">D1</span><span class="tag">R2</span><span class="tag">React</span>
-              <span class="tag">Jetpack Compose</span><span class="tag">ML Kit</span><span class="tag">CameraX</span><span class="tag">Duitku</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="proj rv" style="--d:210ms">
-          <button class="proj-media" data-img="projects/PPI.jpg" data-title="English Electronic Assessment · PPI Curug" aria-label="Enlarge English Electronic Assessment screenshot">
-            <img src="projects/PPI.jpg" alt="English Electronic Assessment Platform" loading="lazy" decoding="async">
-          </button>
-          <div class="proj-body">
-            <div class="proj-head">
-              <h3>English Electronic Assessment</h3>
-              <span class="ext">·</span>
-            </div>
-            <p>An assessment platform for Politeknik Penerbangan Indonesia Curug, digitising placement and evaluation of English proficiency for cadets.</p>
-            <dl class="proj-meta">
-              <div><dt>role</dt><dd>Software Engineer @ Arxist</dd></div>
-              <div><dt>years</dt><dd>2020 – 2021</dd></div>
-              <div><dt>scope</dt><dd>Laravel backend · front-end integration</dd></div>
-            </dl>
-            <div class="flow">vue client ─▶ <b>laravel api</b> ─▶ database</div>
-            <div class="proj-tags">
-              <span class="tag tag--hi">Laravel</span><span class="tag">Vue.js</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="proj rv" style="--d:280ms">
-          <button class="proj-media" data-img="projects/Amegu.png" data-title="Amegu · pet adoption" aria-label="Enlarge Amegu screenshot">
-            <img src="projects/Amegu.png" alt="Amegu" loading="lazy" decoding="async">
-          </button>
-          <div class="proj-body">
-            <div class="proj-head">
-              <h3><a class="ulink" href="https://amegu.netlify.app/" target="_blank" rel="noopener">Amegu · Pet Adoption</a></h3>
-              <span class="ext">↗</span>
-            </div>
-            <p>A final project connecting pet owners with adopters. One API serving two very different clients, which is where most of the interesting decisions lived.</p>
-            <dl class="proj-meta">
-              <div><dt>role</dt><dd>Full-stack</dd></div>
-              <div><dt>scope</dt><dd>REST API · web client · Android app</dd></div>
-            </dl>
-            <div class="flow">nuxt web ─┐
-          ├─▶ <b>laravel rest api</b>
-android  ─┘</div>
-            <div class="proj-tags">
-              <span class="tag tag--hi">Laravel</span><span class="tag">NuxtJS</span><span class="tag">Android</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="proj rv" style="--d:350ms">
-          <button class="proj-media" data-img="projects/Klinik.jpg" data-title="Clinic Web App" aria-label="Enlarge Clinic Web App screenshot">
-            <img src="projects/Klinik.jpg" alt="Clinic Web App" loading="lazy" decoding="async">
-          </button>
-          <div class="proj-body">
-            <div class="proj-head">
-              <h3>Clinic Web App</h3>
-              <span class="ext">·</span>
-            </div>
-            <p>A clinic management tool for the Inspectorate General of Indonesia's Ministry of Education &amp; Culture, covering medical records, lab tests, and medication inventory in one place.</p>
-            <dl class="proj-meta">
-              <div><dt>role</dt><dd>Full-stack</dd></div>
-              <div><dt>domain</dt><dd>Records · lab results · inventory</dd></div>
-            </dl>
-            <div class="flow">server-rendered app ─▶ <b>laravel</b> ─▶ database</div>
-            <div class="proj-tags">
-              <span class="tag tag--hi">Laravel</span><span class="tag">Bootstrap</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="proj rv" style="--d:420ms">
-          <button class="proj-media" data-img="projects/Vee Presentation.jpg" data-title="Vee · vehicle management" aria-label="Enlarge Vee screenshot">
-            <img src="projects/Vee Presentation.jpg" alt="Vee: Vehicle Management" loading="lazy" decoding="async">
-          </button>
-          <div class="proj-body">
-            <div class="proj-head">
-              <h3><a class="ulink" href="https://github.com/C22-PS001-Capstone" target="_blank" rel="noopener">Vee · Vehicle Management</a></h3>
-              <span class="ext">↗</span>
-            </div>
-            <p>Bangkit Academy 2022 capstone, built with Machine Learning and Cloud Computing students. Selected among the top 53 projects across the cohort.</p>
-            <dl class="proj-meta">
-              <div><dt>role</dt><dd>Mobile (Kotlin)</dd></div>
-              <div><dt>team</dt><dd>Mobile + ML + Cloud Computing</dd></div>
-              <div><dt>result</dt><dd>Top 53 capstone, cohort-wide</dd></div>
-            </dl>
-            <div class="proj-tags">
-              <span class="tag tag--hi">Kotlin</span><span class="tag">Machine Learning</span><span class="tag">Google Cloud</span>
-            </div>
-          </div>
-        </article>
-
-      </div>
-
-      <p class="rv" style="margin-top:34px">
-        <a class="arrow-link" href="https://github.com/ppabcd" target="_blank" rel="noopener"><span>More on GitHub · @ppabcd</span><span>↗</span></a>
-      </p>
-    </div>
-
-    <div class="panel" id="panel-ux" role="tabpanel" aria-labelledby="tab-ux" hidden>
-      <div class="grid-work">
-
-        <article class="proj">
-          <button class="proj-media" data-img="projects/Distro.jpg" data-title="Distro" aria-label="Enlarge Distro screenshot">
-            <img src="projects/Distro.jpg" alt="Distro" loading="lazy" decoding="async">
-          </button>
-          <div class="proj-body">
-            <div class="proj-head">
-              <h3><a class="ulink" href="https://link.rezajuliandri.my.id/distro" target="_blank" rel="noopener">Distro</a></h3>
-              <span class="ext">↗</span>
-            </div>
-            <p>An online clothing shopping concept with visual product search and personalised recommendations.</p>
-            <dl class="proj-meta">
-              <div><dt>role</dt><dd>UX research · UI design</dd></div>
-            </dl>
-            <p style="margin-bottom:18px">
-              <a class="arrow-link" href="https://docs.google.com/presentation/d/17Ki4n-5iDxFDy8HzmDT4D-GVAsoyIb2NJ0UR_4RqSOU/edit?usp=sharing" target="_blank" rel="noopener"><span>Read the UX research</span><span>↗</span></a>
-            </p>
-            <div class="proj-tags"><span class="tag">UX Research</span><span class="tag">UI</span><span class="tag">Figma</span></div>
-          </div>
-        </article>
-
-        <article class="proj">
-          <button class="proj-media" data-img="projects/Finess.jpg" data-title="Finess" aria-label="Enlarge Finess screenshot">
-            <img src="projects/Finess.jpg" alt="Finess" loading="lazy" decoding="async">
-          </button>
-          <div class="proj-body">
-            <div class="proj-head">
-              <h3><a class="ulink" href="https://link.rezajuliandri.my.id/finess" target="_blank" rel="noopener">Finess</a></h3>
-              <span class="ext">↗</span>
-            </div>
-            <p>A home-workout companion with guided activities, consultation, and a reward loop to keep users consistent.</p>
-            <dl class="proj-meta">
-              <div><dt>role</dt><dd>UX research · UI design</dd></div>
-              <div><dt>result</dt><dd>1st place · GenFest 2021</dd></div>
-            </dl>
-            <div class="proj-tags"><span class="tag">UX Research</span><span class="tag">UI</span><span class="tag">Figma</span></div>
-          </div>
-        </article>
-
-        <article class="proj">
-          <button class="proj-media" data-img="projects/Sharity.jpg" data-title="Sharity" aria-label="Enlarge Sharity screenshot">
-            <img src="projects/Sharity.jpg" alt="Sharity" loading="lazy" decoding="async">
-          </button>
-          <div class="proj-body">
-            <div class="proj-head">
-              <h3><a class="ulink" href="https://link.rezajuliandri.my.id/sharity" target="_blank" rel="noopener">Sharity</a></h3>
-              <span class="ext">↗</span>
-            </div>
-            <p>A pandemic-era donation app for medicine, vitamins, oxygen, and blood, matching benefactors with those in immediate need.</p>
-            <dl class="proj-meta"><div><dt>role</dt><dd>UI design</dd></div></dl>
-            <div class="proj-tags"><span class="tag">UI</span><span class="tag">Figma</span></div>
-          </div>
-        </article>
-
-        <article class="proj">
-          <button class="proj-media" data-img="projects/Stecy.jpg" data-title="Stecy" aria-label="Enlarge Stecy screenshot">
-            <img src="projects/Stecy.jpg" alt="Stecy" loading="lazy" decoding="async">
-          </button>
-          <div class="proj-body">
-            <div class="proj-head"><h3>Stecy</h3><span class="ext">·</span></div>
-            <p>One app for stocks and crypto: real-time prices, charts, market cap, and price movement in a single unified portfolio view.</p>
-            <dl class="proj-meta"><div><dt>role</dt><dd>UI design</dd></div></dl>
-            <div class="proj-tags"><span class="tag">UI</span><span class="tag">Figma</span></div>
-          </div>
-        </article>
-
-        <article class="proj">
-          <button class="proj-media" data-img="projects/Cultrip.jpg" data-title="Cultrip" aria-label="Enlarge Cultrip screenshot">
-            <img src="projects/Cultrip.jpg" alt="Cultrip" loading="lazy" decoding="async">
-          </button>
-          <div class="proj-body">
-            <div class="proj-head"><h3>Cultrip</h3><span class="ext">·</span></div>
-            <p>An app that makes it easier for travellers to discover and visit cultural destinations nearby, surfacing context rather than just coordinates.</p>
-            <dl class="proj-meta"><div><dt>role</dt><dd>UI design</dd></div></dl>
-            <div class="proj-tags"><span class="tag">UI</span><span class="tag">Adobe XD</span></div>
-          </div>
-        </article>
-
-      </div>
     </div>
   </div>
 </section>
 
-<!-- ══ 04 EXPERIENCE ════════════════════════════════════════════ -->
-<section id="experience" class="sec">
+<!-- PRODUCTS -->
+<section class="section" id="work" aria-labelledby="work-title">
   <div class="wrap">
-    <div class="sec-head rv">
-      <span class="sec-idx">04</span><span class="sec-name">experience</span><span class="sec-rule"></span>
+    <div class="section-head">
+      <p class="kicker">Work</p>
+      <h2 id="work-title">What I'm building</h2>
     </div>
-    <div class="sec-top">
-      <h2 class="h2 rv">Where I've worked.</h2>
-      <p class="lead rv" style="--d:60ms">Production systems, and the classrooms that kept me honest about how they work.</p>
+    <div class="products">
+
+      <article class="card product">
+        <div class="product-media"><img class="cover" src="projects/Kredibel.jpg" alt="Kredibel website screenshot" loading="lazy"></div>
+        <div class="product-body">
+          <h3>Kredibel</h3>
+          <p class="product-role">Senior Backend Engineer · 2018 – present</p>
+          <p>A fraud and trust platform helping Indonesian consumers avoid scams, and helping businesses onboard verified users in line with regulation.</p>
+          <ul class="stats">
+            <li><b>283,099+</b>scam reports</li>
+            <li><b>177,910+</b>blacklisted</li>
+            <li><b>Rp424.6B+</b>losses since 2018</li>
+          </ul>
+          <a class="link-arrow" href="https://www.kredibel.com" rel="noopener">kredibel.com <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="card product">
+        <div class="product-media media-nada"><span style="display:inline-flex;align-items:center;gap:16px"><img class="nada-icon" src="projects/nada-icon.svg" alt="" style="width:68px;height:68px;flex:none;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.14)"><img style="height:44px;width:auto;max-width:none" src="projects/nada-wordmark.svg" alt="Nada" loading="lazy"></span></div>
+        <div class="product-body">
+          <h3>Nada by Tunelab</h3>
+          <p class="product-role">Co-Founder · Tech Lead · Nov 2025 – present</p>
+          <p>Compose music by humming.</p>
+          <ul class="stats">
+            <li><b>2,400+</b>registered</li>
+            <li><b>2,700+</b>App Store downloads</li>
+            <li><b>7,000+</b>tracks created</li>
+          </ul>
+          <a class="link-arrow" href="https://tunelab.id/nada" rel="noopener">tunelab.id/nada <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="card product">
+        <div class="product-media media-anadex"><img class="icon" src="projects/anadex-icon.png" alt="Anadex app icon" loading="lazy"><img class="word" src="projects/anadex-wordmark.png" alt="Anadex wordmark" loading="lazy"></div>
+        <div class="product-body">
+          <h3>Anadex</h3>
+          <p class="product-role">Founder · sole engineer · Jun 2026 – present</p>
+          <p>A companion app for arcade trading card collectors: catalogue what you own, scan a barcode to log it, and keep a record of every session. Built and shipped alone, from the Cloudflare backend to the Android client, with live payments.</p>
+          <ul class="stats">
+            <li><b>191</b>users</li>
+            <li><b>1,461</b>cards catalogued</li>
+            <li><b>419</b>scans</li>
+          </ul>
+          <a class="link-arrow" href="https://anadex.id" rel="noopener">anadex.id <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="card product">
+        <div class="product-media media-ngide"><img src="projects/ngide-logo.png" alt="NgideIn" loading="lazy" style="height:52px;width:auto;max-width:80%;object-fit:contain"></div>
+        <div class="product-body">
+          <h3>NgideIn</h3>
+          <p class="product-role">Founder · sole engineer · Mar 2026 – present</p>
+          <p>A family of 10 free web tools for everyday chores in Indonesia: budgeting, splitting bills, payroll tax, invoicing and a cashier for small shops, mosque websites and more, all behind one shared account.</p>
+          <ul class="stats">
+            <li><b>881</b>registered users</li><li><b>21+</b>paid users</li>
+            </ul>
+          <a class="link-arrow" href="https://ngide.in" rel="noopener">ngide.in <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
     </div>
+  </div>
+</section>
 
-    <ol class="timeline">
-      <li class="xp rv">
-        <div>
-          <div class="xp-when">Aug 2018 – Present</div>
-          <div class="xp-tenure">8 yrs · 5 roles</div>
+<!-- EXPERIENCE -->
+<section class="band section" id="experience" aria-labelledby="exp-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Career</p>
+      <h2 id="exp-title">Experience</h2>
+    </div>
+    <div class="timeline">
+
+      <article class="card exp">
+        <div class="exp-meta">
+          <h3>Kredibel</h3>
+          <p class="org">PT. Kredibel Teknologi Indonesia · Remote</p>
+          <p class="when">Aug 2018 – Present</p>
+          <p class="note">Joined in 2018 as a software engineer</p>
         </div>
         <div>
-          <h3 class="xp-role">Kredibel<span class="xp-now"><span class="pulse"></span>current</span></h3>
-          <p class="xp-org">PT. Kredibel Teknologi Indonesia · Remote</p>
-
-          <ol class="xp-track">
-            <li class="xp-step is-now">
-              <div class="xp-step-head">
-                <span class="xp-step-role">Senior Backend Engineer</span>
-                <span class="xp-step-kind">full-time</span>
-                <span class="xp-step-when">Feb 2026 – Present</span>
-              </div>
-              <ul>
-                <li>Built fraud-reporting APIs behind <span class="stat">283k+</span> scam reports, <span class="stat">177k+</span> blacklisted entries and <span class="stat">Rp424.6B+</span> in losses avoided.</li>
-                <li>Serve millions of requests per month at <span class="stat">99.9%</span> uptime, p95 under <span class="stat">500 ms</span>.</li>
-                <li>Ran the production migration to new infrastructure; run PostgreSQL (<span class="stat">50 GB+</span>) with cross-region replicas.</li>
-                <li>Built disaster recovery (tested restores, encrypted R2 backups) and Grafana/Prometheus monitoring with <span class="stat">23</span> alert rules.</li>
-                <li>Built OIDC/PKCE SSO with mandatory OTP across all apps and hardened API authorization.</li>
-                <li>Built an LLM-assisted adverse-media pipeline; improved and migrated the KYC service (OCR fixes, lower memory use).</li>
-              </ul>
-            </li>
-            <li class="xp-step">
-              <div class="xp-step-head">
-                <span class="xp-step-role">Backend Engineer</span>
-                <span class="xp-step-kind">part-time</span>
-                <span class="xp-step-when">Feb 2025 – Feb 2026</span>
-              </div>
-              <ul>
-                <li>Remote, alongside the Apple Developer Academy in Bali.</li>
-                <li>Built a dedicated enterprise API service for a client (Laravel Octane): token-based access, company and employee invitations, role permissions and activity logging.</li>
-                <li>Moved file storage from Google Cloud Storage to Cloudflare R2 through an S3-compatible storage service.</li>
-                <li>Hardened the public API with login rate limiting, CAPTCHA, IP logging and account suspension.</li>
-                <li>Fixed N+1 queries and redirect issues on kredibel.com and shipped <span class="stat">14</span> releases.</li>
-              </ul>
-            </li>
-            <li class="xp-step">
-              <div class="xp-step-head">
-                <span class="xp-step-role">Backend Engineer</span>
-                <span class="xp-step-kind">full-time</span>
-                <span class="xp-step-when">Jan 2023 – Feb 2025</span>
-              </div>
-              <ul>
-                <li>Decided to consolidate the Lumen microservices back into a single Laravel app and led the kredibel.com rebuild, cutting operational overhead for a small team; moved the site from kredibel.co.id to kredibel.com.</li>
-                <li>Built the adverse-media pipeline in Python: news scraping, named-entity recognition and ML classification with confidence scores, later published at IEEE IBDAP 2024.</li>
-                <li>Built business registration, claim and verification flows with queued jobs for Kredibel Business.</li>
-                <li>Added anti-scraping protection, stronger password rules, account deletion and cursor pagination for faster listings.</li>
-                <li>Set up GitLab CI/CD with SAST, secret detection and dependency scanning.</li>
-              </ul>
-            </li>
-            <li class="xp-step">
-              <div class="xp-step-head">
-                <span class="xp-step-role">Back End Engineer</span>
-                <span class="xp-step-kind">part-time</span>
-                <span class="xp-step-when">Apr 2022 – Aug 2022</span>
-              </div>
-              <ul>
-                <li>Built the subscription and payment flow for Kredibel Business: plans, orders, payment notifications and billing views.</li>
-                <li>Added business and bank-account verification to the Business API, and Google sign-in and unit tests to the auth service.</li>
-                <li>Added anti-scraping protection to phone-number lookups on kredibel.com.</li>
-              </ul>
-            </li>
-            <li class="xp-step">
-              <div class="xp-step-head">
-                <span class="xp-step-role">Software Engineer</span>
-                <span class="xp-step-kind">part-time</span>
-                <span class="xp-step-when">Aug 2018 – Apr 2022</span>
-              </div>
-              <ul>
-                <li>Designed and built the Kredibel backend architecture: Lumen microservices (auth, API, bank, admin, log, mobile) on a shared core with one JSON response and error standard.</li>
-                <li>Built the developer platform: access tokens for the CDD and fraud APIs, and a Vue single-page app for developers.</li>
-                <li>Built the billing and payment system and the Nuxt admin dashboard for business accounts and bank-account verification.</li>
-                <li>Migrated the legacy app to a current Laravel version, and set up QA checks in GitLab CI.</li>
-              </ul>
-            </li>
-          </ol>
+          <p class="role">Senior Backend Engineer</p>
+          <p class="role-meta">Full-time · Feb 2026 – Present</p>
+          <ul class="bullets">
+            <li>Built fraud-reporting APIs behind 283k+ scam reports, 177k+ blacklisted entries and Rp424.6B+ in losses avoided.</li>
+            <li>Serve millions of requests per month at 99.9% uptime, p95 under 500 ms.</li>
+            <li>Ran the production migration to new infrastructure; run PostgreSQL (50 GB+) with cross-region replicas.</li>
+            <li>Built disaster recovery (tested restores, encrypted R2 backups) and Grafana/Prometheus monitoring with 23 alert rules.</li>
+            <li>Built OIDC/PKCE SSO with mandatory OTP across all apps and hardened API authorization.</li>
+            <li>Built an LLM-assisted adverse-media pipeline; improved and migrated the KYC service (OCR fixes, lower memory use).</li>
+          </ul>
+          <details class="more">
+            <summary>Earlier roles at Kredibel (2018 – 2026)<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="more-body">
+              <div class="sub-role"><p class="role">Backend Engineer</p><p class="role-meta">Part-time · Feb 2025 – Feb 2026 · remote, alongside the Apple Developer Academy in Bali</p><p>Built a dedicated enterprise API service for a client (Laravel Octane): token-based access, company and employee invitations, role permissions and activity logging. Moved file storage from Google Cloud Storage to Cloudflare R2. Hardened the public API with login rate limiting, CAPTCHA, IP logging and account suspension. Fixed N+1 queries and redirect issues on kredibel.com and shipped 14 releases.</p></div>
+              <div class="sub-role"><p class="role">Backend Engineer</p><p class="role-meta">Full-time · Jan 2023 – Feb 2025</p><p>Decided to consolidate the Lumen microservices back into a single Laravel app and led the kredibel.com rebuild. Built the adverse-media pipeline in Python (news scraping, named-entity recognition, ML classification), later published at IEEE IBDAP 2024. Built business registration, claim and verification flows. Added anti-scraping protection, stronger password rules, account deletion and cursor pagination. Set up GitLab CI/CD with SAST, secret detection and dependency scanning.</p></div>
+              <div class="sub-role"><p class="role">Back End Engineer</p><p class="role-meta">Part-time · Apr 2022 – Aug 2022</p><p>Built the subscription and payment flow for Kredibel Business. Added business and bank-account verification to the Business API, and Google sign-in and unit tests to the auth service.</p></div>
+              <div class="sub-role"><p class="role">Software Engineer</p><p class="role-meta">Part-time · Aug 2018 – Apr 2022</p><p>Designed and built the Kredibel backend architecture: Lumen microservices on a shared core with one JSON response and error standard. Built the developer platform (access tokens for the CDD and fraud APIs, Vue SPA for developers). Built the billing and payment system and the Nuxt admin dashboard. Migrated the legacy app to a current Laravel version.</p></div>
+            </div>
+          </details>
         </div>
-      </li>
+      </article>
 
-      <li class="xp rv">
-        <div>
-          <div class="xp-when">Nov 2025 – Present</div>
-          <div class="xp-tenure">1 yr 2 mos</div>
+      <article class="card exp">
+        <div class="exp-meta">
+          <h3>Tunelab</h3>
+          <p class="org">Co-Founder · Tech Lead</p>
+          <p class="when">Nov 2025 – Present</p>
         </div>
         <div>
-          <h3 class="xp-role">Co-Founder · Tech Lead<span class="xp-now"><span class="pulse"></span>current</span></h3>
-          <p class="xp-org">Tunelab</p>
-          <ul>
-            <li>Co-founded Tunelab and lead backend and internal tooling for Nada, an iOS app that turns humming into music (<span class="stat">2,400+</span> registered users, <span class="stat">2,700+</span> App Store downloads, <span class="stat">7,000+</span> tracks created). Incubated by the Apple Developer Institute for Entrepreneurship (Catalyst Program, 2026).</li>
+          <ul class="bullets" style="margin-top:0">
+            <li>Co-founded Tunelab and lead backend and internal tooling for Nada (2,400+ registered users, 2,700+ App Store downloads, 7,000+ tracks created). Incubated by the Apple Developer Institute for Entrepreneurship (Catalyst Program, 2026).</li>
             <li>Built Nada's offline-first data sync: a provider-agnostic layer decoupled from CloudKit, with offline queueing, cursor-based sync state, and conflict resolution.</li>
             <li>Built the internal analytics dashboard (Hono, Cloudflare D1, React) unifying App Store, Mixpanel, social, ads, and YouTube metrics.</li>
-            <li>Built email campaign infrastructure on Cloudflare Email, Queues, and D1, with unsubscribe routing and subscription deduplication.</li>
-            <li>Built markdown-based content tooling on Hono, Cloudflare R2, and React: media uploads, CDN browsing, image compression, soft-delete/restore.</li>
+            <li>Built email campaign infrastructure on Cloudflare Email, Queues and D1, and markdown-based content tooling on Hono, R2 and React.</li>
           </ul>
         </div>
-      </li>
+      </article>
 
-      <li class="xp rv">
-        <div>
-          <div class="xp-when">Jun 2026 – Present</div>
-          <div class="xp-tenure">7 mos</div>
+      <article class="card exp">
+        <div class="exp-meta">
+          <h3>Anadex</h3>
+          <p class="org">Founder · Sole Engineer</p>
+          <p class="when">Jun 2026 – Present</p>
         </div>
         <div>
-          <h3 class="xp-role">Founder · Sole Engineer<span class="xp-now"><span class="pulse"></span>current</span></h3>
-          <p class="xp-org">Anadex · NgideIn</p>
-          <ul>
+          <ul class="bullets" style="margin-top:0">
             <li>Shipped the whole product alone: a Hono API and a React SPA served by a single Cloudflare Worker, plus a Kotlin and Jetpack Compose Android client.</li>
-            <li>Designed a sequence-alignment engine that works out which physical deck a machine is running from a short run of scanned barcodes, in either scanning direction, and drops that lock again once the machine is restocked mid-session.</li>
-            <li>Scanning prefers the browser's own BarcodeDetector and lazy-loads a 250 KB fallback only for the browsers that lack it; on Android it runs on ML Kit and CameraX.</li>
-            <li>Kept the test suite structurally confined to pure domain logic, so a green run means the arithmetic holds rather than that a route happened to work.</li>
-            <li>Took the payment gateway all the way from sandbox to live production on an approved merchant account, alongside Google OAuth, R2 image delivery behind a CDN, and product analytics.</li>
+            <li>Designed a sequence-alignment engine that works out which physical deck a machine is running from a short run of scanned barcodes, in either scanning direction.</li>
+            <li>Took the payment gateway from sandbox to live production on an approved merchant account, alongside Google OAuth and R2 image delivery behind a CDN.</li>
           </ul>
         </div>
-      </li>
+      </article>
 
-      <li class="xp rv">
-        <div>
-          <div class="xp-when">Feb 2026 – Jun 2026</div>
-          <div class="xp-tenure">5 mos</div>
+      <article class="card exp">
+        <div class="exp-meta">
+          <h3>Apple Developer Academy</h3>
+          <p class="org">iOS Developer Intern · Bali</p>
+          <p class="when">Mar 2025 – Dec 2025</p>
         </div>
         <div>
-          <h3 class="xp-role">Full-Stack Web Developer Instructor</h3>
-          <p class="xp-org">Tempa, led by Dicoding · Remote</p>
-          <ul>
-            <li>Taught full-stack web development across the program's five-month run.</li>
-            <li>Tempa closed at a <span class="stat">92%</span> graduation rate across its contributors.</li>
+          <ul class="bullets" style="margin-top:0">
+            <li>Completed 6 Challenge Based Learning challenges in ten months as the coder in cross-functional teams, owning iOS and backend.</li>
           </ul>
+          <details class="more">
+            <summary>The six apps<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="more-body">
+              <div class="sub-role"><p class="role">Nada <span class="role-meta">(final challenge)</span></p><p>iOS app that turns humming into music, built with my team Tunelab. Led the app architecture and the backend; still live after the Academy.</p></div>
+              <div class="sub-role"><p class="role">SplitBill</p><p>AI receipt-scanning bill splitter. SwiftUI + SwiftData app, rebuilt with Clean Architecture on a Laravel 12 + Octane API with queued receipt analysis and swappable Gemini/OpenAI providers.</p></div>
+              <div class="sub-role"><p class="role">Skyloon Crew</p><p>Multiplayer party game where players steer a SceneKit boat on Mac using iPhone and Apple Watch as motion controllers, synced over MultipeerConnectivity.</p></div>
+              <div class="sub-role"><p class="role">Reefey</p><p>Marine-life identification app for snorkelers: AVFoundation camera, camera-to-AI identification, and research on ML color correction for dim underwater photos.</p></div>
+              <div class="sub-role"><p class="role">Pencatatan</p><p>Personal finance tracker on Core Data with budgeting and balance reconciliation.</p></div>
+              <div class="sub-role"><p class="role">Cultrip</p><p>Cultural-trip discovery app with maps, camera and categories, backed by a Laravel API.</p></div>
+            </div>
+          </details>
         </div>
-      </li>
+      </article>
 
-      <li class="xp rv">
-        <div>
-          <div class="xp-when">Oct 2025 – Dec 2025</div>
-          <div class="xp-tenure">3 mos</div>
+      <article class="card exp">
+        <div class="exp-meta">
+          <h3>Teaching</h3>
+          <p class="org">Dicoding · Accenture · Google, GoTo &amp; Traveloka</p>
+          <p class="when">Feb 2023 – Jun 2026</p>
         </div>
-        <div>
-          <h3 class="xp-role">React Backend &amp; AI Instructor</h3>
-          <p class="xp-org">Asah, led by Dicoding · Remote</p>
-          <ul>
-            <li>Taught JavaScript backend development to <span class="stat">70+</span> students across in-person learning sessions.</li>
-            <li>Used interactive teaching strategies to lift engagement and comprehension.</li>
-          </ul>
-        </div>
-      </li>
-
-      <li class="xp rv">
-        <div>
-          <div class="xp-when">Mar 2025 – Dec 2025</div>
-          <div class="xp-tenure">10 mos</div>
-        </div>
-        <div>
-          <h3 class="xp-role">iOS Developer Intern</h3>
-          <p class="xp-org">Apple Developer Academy · Bali</p>
-          <p class="xp-intro">Completed <span class="stat">6</span> Challenge Based Learning challenges in ten months as the coder in cross-functional teams, owning iOS and backend.</p>
-          <ul>
-            <li><strong>Nada</strong> (final challenge): iOS app that turns humming into music, built with my team Tunelab. Led the app architecture and the backend; still live after the Academy (<span class="stat">2,400+</span> users, <span class="stat">2,700+</span> App Store downloads).</li>
-            <li><strong>SplitBill</strong>: AI receipt-scanning bill splitter. Built the SwiftUI + SwiftData app, then rebuilt it with Clean Architecture on a Laravel 12 + Octane API with queued receipt analysis and swappable Gemini/OpenAI providers.</li>
-            <li><strong>Skyloon Crew</strong>: multiplayer party game where players steer a SceneKit boat on Mac using iPhone and Apple Watch as motion controllers. Built the controller app and real-time sync over MultipeerConnectivity.</li>
-            <li><strong>Reefey</strong>: marine-life identification app for snorkelers. Built the AVFoundation camera, the camera-to-AI identification flow and collections, and researched an ML color-correction model for dim underwater photos.</li>
-            <li><strong>Pencatatan</strong>: personal finance tracker on Core Data with income, expense and transfer entries, budgeting and balance reconciliation.</li>
-            <li><strong>Cultrip</strong>: cultural-trip discovery app with maps, camera and categories, backed by a Laravel API for nearby places and image uploads.</li>
-          </ul>
-        </div>
-      </li>
-
-      <li class="xp rv">
-        <div>
-          <div class="xp-when">Feb 2023 – Dec 2024</div>
-          <div class="xp-tenure">1 yr 11 mos · 6 roles</div>
-        </div>
-        <div>
-          <h3 class="xp-role">Mobile Development Instructor &amp; Mentor</h3>
-          <p class="xp-org">Bangkit Academy, led by Google, GoTo &amp; Traveloka · Remote</p>
-
-          <ol class="xp-track">
-            <li class="xp-step">
-              <div class="xp-step-head">
-                <span class="xp-step-role">Mobile Development Advisor</span>
-                <span class="xp-step-when">Nov 2024 – Dec 2024</span>
-              </div>
-            </li>
-            <li class="xp-step">
-              <div class="xp-step-head">
-                <span class="xp-step-role">Mobile Development Instructor</span>
-                <span class="xp-step-kind">cohort 2 · 2024</span>
-                <span class="xp-step-when">Aug 2024 – Dec 2024</span>
-              </div>
-              <ul>
-                <li>Taught Kotlin Android development to <span class="stat">50</span> students; the cohort reached a <span class="stat">91%</span> graduation rate.</li>
-                <li>Held a <span class="stat">4.76 / 5.0</span> instructor rating.</li>
-              </ul>
-            </li>
-            <li class="xp-step">
-              <div class="xp-step-head">
-                <span class="xp-step-role">Mobile Development Advisor</span>
-                <span class="xp-step-when">May 2024 – Jul 2024</span>
-              </div>
-            </li>
-            <li class="xp-step">
-              <div class="xp-step-head">
-                <span class="xp-step-role">Mobile Development Instructor</span>
-                <span class="xp-step-kind">cohort 1 · 2024</span>
-                <span class="xp-step-when">Jan 2024 – May 2024</span>
-              </div>
-              <ul>
-                <li>Taught Kotlin Android development to <span class="stat">50</span> students; the cohort reached a <span class="stat">93%</span> graduation rate.</li>
-                <li>Held a <span class="stat">4.73 / 5.0</span> instructor rating.</li>
-              </ul>
-            </li>
-            <li class="xp-step">
-              <div class="xp-step-head">
-                <span class="xp-step-role">Mobile Development Mentor</span>
-                <span class="xp-step-kind">batch 2</span>
-                <span class="xp-step-when">Aug 2023 – Jan 2024</span>
-              </div>
-              <ul>
-                <li>Led and mentored a group of <span class="stat">25</span> students through the Android track to a <span class="stat">86%</span> graduation rate.</li>
-                <li>Supported ILT sessions as timekeeper and prep, keeping students engaged throughout.</li>
-              </ul>
-            </li>
-            <li class="xp-step">
-              <div class="xp-step-head">
-                <span class="xp-step-role">Mobile Development Mentor</span>
-                <span class="xp-step-kind">batch 1</span>
-                <span class="xp-step-when">Feb 2023 – Aug 2023</span>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </li>
-
-      <li class="xp rv">
-        <div>
-          <div class="xp-when">Aug 2022 – Dec 2022</div>
-          <div class="xp-tenure">5 mos</div>
-        </div>
-        <div>
-          <h3 class="xp-role">Backend Engineer Intern</h3>
-          <p class="xp-org">Traveloka · Financial Services</p>
-          <ul>
-            <li>Shipped new features in the Financial Services domain in a production codebase.</li>
-            <li>Wrote unit and automated tests for the team's work; built Know-Your-Business (KYB) flows for verifying financial partners.</li>
-          </ul>
-          <div class="proj-tags" style="margin-top:14px">
-            <span class="tag">Kotlin</span><span class="tag">Spring Framework</span>
-          </div>
-        </div>
-      </li>
-
-      <li class="xp rv">
-        <div>
-          <div class="xp-when">Aug 2021 – Jun 2022</div>
-          <div class="xp-tenure">11 mos</div>
-        </div>
-        <div>
-          <h3 class="xp-role">Laboratory Assistant</h3>
-          <p class="xp-org">Universitas Multimedia Nusantara</p>
-          <ul>
-            <li>Ran lab sessions in probability &amp; statistics, web dev, and mobile development.</li>
-            <li>Taught HTML/CSS/JS, PHP, and Android (Java) to groups of <span class="stat">25–40</span> students.</li>
-            <li>Graded and reviewed assignments across all three subject areas.</li>
-          </ul>
-        </div>
-      </li>
-
-      <li class="xp rv">
-        <div>
-          <div class="xp-when">Mar 2020 – Dec 2021</div>
-          <div class="xp-tenure">1 yr 10 mos</div>
-        </div>
-        <div>
-          <h3 class="xp-role">Software Engineer</h3>
-          <p class="xp-org">Arxist</p>
-          <ul>
-            <li>Built a full-stack English assessment platform for Politeknik Penerbangan Indonesia Curug.</li>
-            <li>Developed the Laravel backend and integrated it with the web front-end.</li>
-          </ul>
-        </div>
-      </li>
-
-    </ol>
-
-    <div class="sec-head rv" style="margin-top:64px">
-      <span class="sec-idx">04.1</span><span class="sec-name">volunteering</span><span class="sec-rule"></span>
-    </div>
-
-    <div class="cards">
-      <article class="card card--wide rv">
-        <div class="when">Jul 2024 – Present</div>
-        <h3>Front of House</h3>
-        <p class="sub">Google for Developers · AWS User Group Indonesia · Jakarta</p>
-        <p>Preparing the presentation material and checking the equipment before an event starts, then keeping the session running to schedule on the day, in constant coordination with the live streaming team.</p>
-        <dl class="event-years">
+        <div class="teach">
           <div>
-            <dt>2026</dt>
-            <dd>
-              <span>AWS Community Day, AWS User Group Indonesia</span>
-              <span>DevFest, Cloud Jakarta</span>
-              <span>Cloud Next Extended Jakarta × KodingDeepDive</span>
-              <span>Build with AI, Cloud Jakarta</span>
-            </dd>
+            <p class="role">Full-Stack Web Developer Instructor</p>
+            <p class="role-meta">Tempa, led by Dicoding · Feb 2026 – Jun 2026</p>
+            <p>92% graduation rate.</p>
           </div>
           <div>
-            <dt>2024</dt>
-            <dd>
-              <span>DevFest, Cloud Jakarta</span>
-              <span>Google I/O Extended, Cloud Jakarta</span>
-            </dd>
+            <p class="role">React, Backend &amp; AI Instructor and Advisor</p>
+            <p class="role-meta">Asah, led by Dicoding &amp; Accenture · Oct 2025 – Dec 2025</p>
+            <p>Taught backend development (JavaScript) to 70+ students; rated 4.89/5.0 as Instructor and 5.0/5.0 as capstone Advisor; 95% graduation rate.</p>
           </div>
-        </dl>
-      </article>
-
-      <article class="card rv" style="--d:70ms">
-        <div class="when">Nov 2019 – Jan 2020</div>
-        <h3>Google Code-in 2019 Mentor</h3>
-        <p class="sub">OpenWISP · open source</p>
-        <p>OpenWISP is an open-source network management system for building low-cost networks. As a mentor I sat on the reviewing side of the contest.</p>
-        <ul>
-          <li>Reviewed student task submissions</li>
-          <li>Authored new tasks to OpenWISP's standard</li>
-          <li>Ran quality assurance on student GitHub contributions</li>
-        </ul>
-      </article>
-
-      <article class="card rv" style="--d:140ms">
-        <div class="when">Oct 2018 – Dec 2018</div>
-        <h3>Google Code-in 2018 Student</h3>
-        <p class="sub">OpenWISP · open source</p>
-        <p>The year before mentoring, I was on the other side of it: <span class="stat">26</span> completed tasks against the OpenWISP codebase, and the run that ended in a Grand Prize.</p>
-        <ul>
-          <li>Built a commit message style check</li>
-          <li>Contributed to OpenWISP quality assurance</li>
-          <li>Created an LXD deployment</li>
-        </ul>
-      </article>
-    </div>
-
-    <div class="matrix rv" style="margin-top:34px">
-      <div>
-        <dt>earlier <em>· community</em></dt>
-        <dd style="display:block;font-family:var(--mono);font-size:12.5px;color:var(--fg-3);line-height:2">
-          <span class="dim">2020–2021</span> &nbsp;IT Division, U-Store UMN Gen 4<br>
-          <span class="dim">2017–2018</span> &nbsp;Vice Leader, IT Community<br>
-          <span class="dim">2016–2017</span> &nbsp;LITBANG RPL, IT Community
-        </dd>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ 05 STACK ═════════════════════════════════════════════════ -->
-<section id="stack" class="sec">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="sec-idx">05</span><span class="sec-name">stack</span><span class="sec-rule"></span>
-    </div>
-    <div class="sec-top">
-      <h2 class="h2 rv">Tools I actually reach for.</h2>
-      <p class="lead rv" style="--d:60ms">
-        Highlighted items are the ones I'm fastest in; the rest I'm comfortable being
-        dropped into. Tools are the easy part; the hard part is deciding what not to build.
-      </p>
-    </div>
-
-    <dl class="matrix rv">
-      <div>
-        <dt>languages <em>· 09</em></dt>
-        <dd>
-          <span class="tag tag--hi">PHP</span><span class="tag tag--hi">TypeScript</span><span class="tag tag--hi">JavaScript</span>
-          <span class="tag tag--hi">Kotlin</span><span class="tag tag--hi">Swift</span>
-          <span class="tag">Go</span><span class="tag">Python</span>
-          <span class="tag">Java</span><span class="tag">Objective-C</span>
-        </dd>
-      </div>
-      <div>
-        <dt>backend &amp; apis <em>· 08</em></dt>
-        <dd>
-          <span class="tag tag--hi">Laravel</span><span class="tag tag--hi">Lumen</span>
-          <span class="tag">Filament</span><span class="tag">Node.js</span><span class="tag">Express</span>
-          <span class="tag">Hono</span><span class="tag">Flask</span><span class="tag">Spring</span>
-        </dd>
-      </div>
-      <div>
-        <dt>data <em>· 07</em></dt>
-        <dd>
-          <span class="tag tag--hi">PostgreSQL</span><span class="tag tag--hi">MySQL</span><span class="tag tag--hi">Cloudflare D1</span>
-          <span class="tag">Redis</span><span class="tag">Cloudflare KV</span>
-          <span class="tag">MongoDB</span><span class="tag">Firebase</span>
-        </dd>
-      </div>
-      <div>
-        <dt>llm tooling <em>· 03</em></dt>
-        <dd>
-          <span class="tag tag--hi">Claude</span><span class="tag">Codex</span><span class="tag">MiniMax</span>
-        </dd>
-      </div>
-      <div>
-        <dt>platform &amp; ops <em>· 09</em></dt>
-        <dd>
-          <span class="tag tag--hi">Cloudflare R2</span><span class="tag tag--hi">Google Cloud</span>
-          <span class="tag tag--hi">Nginx</span><span class="tag tag--hi">Composer</span>
-          <span class="tag">systemd</span><span class="tag">Docker</span><span class="tag">Cloudflare Workers</span>
-          <span class="tag">Cloudflare Queues</span><span class="tag">Cloudflare Email</span>
-        </dd>
-      </div>
-      <div>
-        <dt>mobile <em>· 05</em></dt>
-        <dd>
-          <span class="tag tag--hi">SwiftUI</span><span class="tag tag--hi">Kotlin</span>
-          <span class="tag">Jetpack Compose</span><span class="tag">Android</span><span class="tag">RevenueCat</span>
-        </dd>
-      </div>
-      <div>
-        <dt>frontend <em>· 05</em></dt>
-        <dd>
-          <span class="tag">React</span><span class="tag">Vite</span>
-          <span class="tag">Vue.js</span><span class="tag">NuxtJS</span><span class="tag">Next.js</span>
-        </dd>
-      </div>
-      <div>
-        <dt>design <em>· 01</em></dt>
-        <dd><span class="tag">Figma</span></dd>
-      </div>
-    </dl>
-  </div>
-</section>
-
-<!-- ══ 06 EDUCATION ═════════════════════════════════════════════ -->
-<section id="education" class="sec">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="sec-idx">06</span><span class="sec-name">education</span><span class="sec-rule"></span>
-    </div>
-    <div class="sec-top">
-      <h2 class="h2 rv">How I've learned.</h2>
-    </div>
-
-    <div class="cards">
-      <article class="card rv">
-        <div class="when">Mar 2026 – Aug 2026</div>
-        <h3>Apple Developer Institute for Entrepreneurship</h3>
-        <p class="sub">Catalyst Program (Nada / Tunelab) · Jakarta · Hybrid</p>
-        <p>A six-month follow-on program for teams taking an Apple Developer Academy project toward a real business. I went through it with Nada.</p>
-        <ul>
-          <li>Product and go-to-market development</li>
-          <li>Building on top of Apple platforms</li>
-          <li>Hybrid, cohort-based</li>
-        </ul>
-      </article>
-
-      <article class="card rv" style="--d:70ms">
-        <div class="when">Mar 2025 – Dec 2025</div>
-        <h3><a class="ulink" href="https://developeracademy.apps.binus.ac.id/bali/" target="_blank" rel="noopener">Apple Developer Academy</a></h3>
-        <p class="sub">Bali · Cohort 2025 · iOS Developer Internship</p>
-        <p>A ten-month iOS program built around Challenge Based Learning in cross-functional teams. The six apps I built there are listed under experience.</p>
-        <ul>
-          <li>Swift, SwiftUI, SwiftData, CloudKit</li>
-          <li>AVFoundation, SceneKit, MultipeerConnectivity</li>
-          <li>Where Nada and Tunelab started</li>
-        </ul>
-      </article>
-
-      <article class="card rv" style="--d:140ms">
-        <div class="when">Aug 2019 – Jul 2023</div>
-        <h3><a class="ulink" href="https://umn.ac.id" target="_blank" rel="noopener">Universitas Multimedia Nusantara</a></h3>
-        <p class="sub">B.Sc. Information Systems · GPA 3.85 / 4.00</p>
-        <p>Information systems with a heavy dose of software engineering, algorithms, and data foundations.</p>
-        <ul>
-          <li>Algorithms &amp; data structures</li>
-          <li>Web design &amp; development</li>
-          <li>Mobile application development</li>
-          <li>Artificial intelligence</li>
-          <li>Big data analytics</li>
-        </ul>
-      </article>
-
-      <article class="card rv" style="--d:210ms">
-        <div class="when">Feb 2022 – Jul 2022</div>
-        <h3><a class="ulink" href="http://bangkit.academy/" target="_blank" rel="noopener">Bangkit Academy</a></h3>
-        <p class="sub">Mobile Development Cohort · Google, GoTo &amp; Traveloka</p>
-        <p style="margin-bottom:0">
-          Career-readiness program focused on in-demand mobile skills: Kotlin, fundamental
-          and intermediate Android, UX design, SOLID principles, and career development.
-          One of three thousand students in the cohort; graduated with
-          <span class="stat">Distinction (top 10%)</span> on the Mobile Development path and
-          served as a peer tutor for Android Fundamentals. I came back as a mentor in 2023
-          and an instructor across both 2024 cohorts.
-        </p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ══ 07 CREDENTIALS ═══════════════════════════════════════════ -->
-<section id="credentials" class="sec">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="sec-idx">07</span><span class="sec-name">credentials</span><span class="sec-rule"></span>
-    </div>
-    <div class="sec-top">
-      <h2 class="h2 rv">Certifications &amp; recognition.</h2>
-    </div>
-
-    <div class="certs">
-      <article class="cert rv">
-        <button class="cert-media" data-img="certificates/AAD.jpg" data-title="Associate Android Developer · Google" aria-label="Enlarge Associate Android Developer certificate">
-          <img src="certificates/AAD.jpg" alt="Associate Android Developer certificate" loading="lazy" decoding="async">
-        </button>
-        <div class="when">Google · Jul 2022</div>
-        <h3><a class="ulink" href="https://www.credential.net/c05c17d2-dd1b-4b70-a524-e2226f547afa#acc.RZnw9iET" target="_blank" rel="noopener">Associate Android Developer</a></h3>
-      </article>
-
-      <article class="cert rv" style="--d:70ms">
-        <button class="cert-media" data-img="certificates/CISDV.jpg" data-title="Certified Specialist in Data Visualization" aria-label="Enlarge CISDV certificate">
-          <img src="certificates/CISDV.jpg" alt="Certified Specialist in Data Visualization certificate" loading="lazy" decoding="async">
-        </button>
-        <div class="when">PASAS Institute · Mar 2022</div>
-        <h3><a class="ulink" href="https://drive.google.com/file/d/198tqFlM0u8rYIxUc2ewqVK7p_7mOhRNb/view" target="_blank" rel="noopener">Certified Specialist in Data Visualization</a></h3>
-      </article>
-
-      <article class="cert rv" style="--d:140ms">
-        <button class="cert-media" data-img="certificates/GCI 2018 Certificate for Reza Juliandri_page-0001.jpg" data-title="Google Code-in Grand Prize Winner" aria-label="Enlarge Google Code-in certificate">
-          <img src="certificates/GCI 2018 Certificate for Reza Juliandri_page-0001.jpg" alt="Google Code-in Grand Prize Winner certificate" loading="lazy" decoding="async">
-        </button>
-        <div class="when">Google Code-in · Dec 2018</div>
-        <h3><a class="ulink" href="https://drive.google.com/file/d/1KPNQbPOYT1Au21O5Pb6VuLwyRsSE7wWN/view?usp=sharing" target="_blank" rel="noopener">Google Code-in Grand Prize Winner</a></h3>
-      </article>
-    </div>
-
-    <div class="sec-head rv" style="margin-top:64px">
-      <span class="sec-idx">07.1</span><span class="sec-name">awards</span><span class="sec-rule"></span>
-    </div>
-    <ol class="awards rv">
-      <li><span class="yr">Feb 2019</span><span class="ttl"><b>1st</b>Tangerang Skill Competition, Web Design &amp; Development</span><span class="by">Ditsmk</span></li>
-      <li><span class="yr">Nov 2018</span><span class="ttl"><b>1st</b>Web Design LINEA 2018</span><span class="by">SMKN 5 Tangerang</span></li>
-      <li><span class="yr">Apr 2018</span><span class="ttl"><b>2nd</b>Banten Skill Competition, Web Design &amp; Development</span><span class="by">Ditsmk</span></li>
-      <li><span class="yr">Feb 2018</span><span class="ttl"><b>1st</b>Tangerang Skill Competition, Web Design &amp; Development</span><span class="by">Ditsmk</span></li>
-      <li><span class="yr">Jan 2018</span><span class="ttl"><b>·</b>Google Code-in 2017 Participant</span><span class="by">Google</span></li>
-      <li><span class="yr">Dec 2017</span><span class="ttl"><b>1st</b>Web Design LINEA 2017</span><span class="by">SMKN 5 Tangerang</span></li>
-      <li><span class="yr">Mar 2017</span><span class="ttl"><b>2nd</b>Tangerang Skill Competition, Web Design &amp; Development</span><span class="by">Ditsmk</span></li>
-      <li><span class="yr">Oct 2016</span><span class="ttl"><b>3rd</b>Web Design LINEA 2016</span><span class="by">SMKN 5 Tangerang</span></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ══ 08 CONTACT ═══════════════════════════════════════════════ -->
-<section id="contact" class="sec">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="sec-idx">08</span><span class="sec-name">contact</span><span class="sec-rule"></span>
-    </div>
-
-    <div class="contact-grid">
-      <div class="rv">
-        <p class="contact-hook">
-          Got a system that's outgrown its first design?<br><b>Let's talk.</b>
-        </p>
-        <p style="color:var(--fg-2);max-width:46ch">
-          Backend and platform work, API design reviews, the occasional teaching
-          engagement. Happy to talk about any of it. I read everything that isn't a
-          recruiter template.
-        </p>
-
-        <div class="term" style="margin-top:30px">
-          <div class="term-bar"><b>rezajuliandri.my.id/contact</b></div>
-          <div class="term-body" style="min-height:0;max-height:none">
-            <p class="term-cmd"><b>curl -s rezajuliandri.my.id/contact</b></p>
-<pre class="term-out"><span class="j-punc">{</span>
-  <span class="j-key">"email"</span><span class="j-punc">:</span>    <span class="j-str">"me@rezajuliandri.my.id"</span><span class="j-punc">,</span>
-  <span class="j-key">"github"</span><span class="j-punc">:</span>   <span class="j-str">"ppabcd"</span><span class="j-punc">,</span>
-  <span class="j-key">"linkedin"</span><span class="j-punc">:</span> <span class="j-str">"rezajuliandri"</span><span class="j-punc">,</span>
-  <span class="j-key">"timezone"</span><span class="j-punc">:</span> <span class="j-str">"Asia/Jakarta (UTC+7)"</span><span class="j-punc">,</span>
-  <span class="j-key">"replies"</span><span class="j-punc">:</span>  <span class="j-bool">true</span>
-<span class="j-punc">}</span></pre>
+          <div>
+            <p class="role">Mobile Development Instructor &amp; Mentor</p>
+            <p class="role-meta">Bangkit Academy, led by Google, GoTo &amp; Traveloka · Feb 2023 – Dec 2024</p>
+            <p>Taught Android (Kotlin) to 50 students per cohort; rated 4.73–4.76/5.0 as Instructor and 5.0/5.0 as Advisor; 91–93% graduation rates.</p>
+            <details class="more">
+              <summary>Bangkit roles by cohort<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="more-body">
+                <ul class="bullets">
+                  <li>Mentor, batch 1 · Feb – Aug 2023</li>
+                  <li>Mentor, batch 2 · Aug 2023 – Jan 2024 · 25 students, 86% graduation</li>
+                  <li>Instructor, cohort 1 2024 · Jan – May 2024</li>
+                  <li>Advisor · May – Jul 2024</li>
+                  <li>Instructor, cohort 2 2024 · Aug – Dec 2024</li>
+                  <li>Advisor · Nov – Dec 2024</li>
+                </ul>
+              </div>
+            </details>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div class="links rv" style="--d:80ms">
-        <a href="#" data-mail>
-          <span class="k">me@rezajuliandri.my.id</span>
-          <span class="v">email <span>→</span></span>
-        </a>
-        <a href="#" data-ext="aHR0cHM6Ly9naXRodWIuY29tL3BwYWJjZA==">
-          <span class="k">GitHub</span>
-          <span class="v">@ppabcd <span>↗</span></span>
-        </a>
-        <a href="#" data-ext="aHR0cHM6Ly9saW5rZWRpbi5jb20vaW4vcmV6YWp1bGlhbmRyaQ==">
-          <span class="k">LinkedIn</span>
-          <span class="v">/in/rezajuliandri <span>↗</span></span>
-        </a>
-        <a href="https://www.kredibel.com" target="_blank" rel="noopener">
-          <span class="k">Kredibel</span>
-          <span class="v">current employer <span>↗</span></span>
-        </a>
+      <article class="card exp">
+        <div class="exp-meta">
+          <h3>Traveloka</h3>
+          <p class="org">Backend Engineer Intern · Financial Services</p>
+          <p class="when">Aug 2022 – Dec 2022</p>
+        </div>
+        <div>
+          <p style="font-size:15px;color:#30343d">Shipped new features in the Financial Services domain (details confidential) and built Know-Your-Business (KYB) flows for verifying business partners.</p>
+          <ul class="chips" aria-label="Technologies" style="margin-top:14px">
+            <li class="chip">Kotlin</li><li class="chip">Java</li><li class="chip">PostgreSQL</li><li class="chip">AWS Lambda</li><li class="chip">SQS</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card exp">
+        <div class="exp-meta">
+          <h3>Earlier</h3>
+          <p class="when">2020 – 2022</p>
+        </div>
+        <div class="oneliners">
+          <div><p class="role">Laboratory Assistant · Universitas Multimedia Nusantara</p><p class="role-meta">Aug 2021 – Jun 2022</p><p style="font-size:15px;color:#30343d;margin-top:4px">Ran lab sessions in statistics, web and mobile development for groups of 25–40 students.</p></div>
+          <div><p class="role">Software Engineer · Arxist</p><p class="role-meta">Mar 2020 – Dec 2021</p><p style="font-size:15px;color:#30343d;margin-top:4px">Built a full-stack English assessment platform for Politeknik Penerbangan Indonesia Curug (Laravel, Vue.js).</p></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- EARLIER PROJECTS -->
+<section class="section" aria-labelledby="proj-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Archive</p>
+      <h2 id="proj-title">Earlier projects</h2>
+    </div>
+    <div class="mini-grid">
+      <article class="card mini">
+        <img src="projects/PPI.jpg" alt="English Electronic Assessment screenshot" loading="lazy">
+        <div class="mini-body"><h3>English Electronic Assessment</h3><p>Assessment platform for Politeknik Penerbangan Indonesia Curug. Arxist, 2020–2021.</p><p class="tech">Laravel · Vue.js</p></div>
+      </article>
+      <article class="card mini">
+        <img src="projects/Amegu.png" alt="Amegu pet adoption platform screenshot" loading="lazy">
+        <div class="mini-body"><h3><a href="https://amegu.netlify.app/" rel="noopener">Amegu <span aria-hidden="true">↗</span></a></h3><p>Pet adoption platform; one Laravel REST API serving a Nuxt web client and an Android app.</p></div>
+      </article>
+      <article class="card mini">
+        <img src="projects/Klinik.jpg" alt="Clinic web app screenshot" loading="lazy">
+        <div class="mini-body"><h3>Clinic Web App</h3><p>Clinic management for the Inspectorate General of Indonesia's Ministry of Education &amp; Culture (medical records, lab tests, medication inventory).</p><p class="tech">Laravel</p></div>
+      </article>
+      <article class="card mini">
+        <img src="projects/Vee%20Presentation.jpg" alt="Vee vehicle management presentation" loading="lazy">
+        <div class="mini-body"><h3><a href="https://github.com/C22-PS001-Capstone" rel="noopener">Vee · Vehicle Management <span aria-hidden="true">↗</span></a></h3><p>Bangkit 2022 capstone, selected among the top 53 projects.</p><p class="tech">Kotlin · ML · Google Cloud</p></div>
+      </article>
+    </div>
+
+    <h3 class="ux-title">Design &amp; UX</h3>
+    <div class="ux-grid">
+      <div class="card ux"><img src="projects/Distro.jpg" alt="Distro design" loading="lazy"><div><b>Distro</b>UX research · UI</div></div>
+      <div class="card ux"><img src="projects/Finess.jpg" alt="Finess design" loading="lazy"><div><b>Finess</b>1st place GenFest 2021</div></div>
+      <div class="card ux"><img src="projects/Sharity.jpg" alt="Sharity design" loading="lazy"><div><b>Sharity</b>UI</div></div>
+      <div class="card ux"><img src="projects/Stecy.jpg" alt="Stecy design" loading="lazy"><div><b>Stecy</b>UI</div></div>
+      <div class="card ux"><img src="projects/Cultrip.jpg" alt="Cultrip design" loading="lazy"><div><b>Cultrip</b>UI</div></div>
+    </div>
+    <a class="btn more-link" href="https://github.com/ppabcd" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>More on GitHub · @ppabcd</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="band section" id="about" aria-labelledby="about-title">
+  <div class="wrap about">
+    <div class="about-photo"><img src="about.jpg" alt="Reza Juliandri" loading="lazy" width="480" height="600"></div>
+    <div class="about-text">
+      <p class="kicker">About</p>
+      <h2 id="about-title" class="sr">About Reza</h2>
+      <p>I work on the parts of software most users never see but rely on every day: APIs, databases, infrastructure and the automation that keeps data flowing between services.</p>
+      <p>I've been at Kredibel since 2018, working on fraud and online trust for an audience in the millions. I started part-time as a software engineer and I'm now senior backend engineer. Since late 2025 I've also co-founded Tunelab, where I lead backend and internal tooling for Nada.</p>
+      <p>I also teach. Across Bangkit Academy, Asah and Tempa I've taught well over a hundred students in mobile and backend development, which is the fastest way I know to find out whether you actually understand something.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section class="section" aria-labelledby="stack-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Tools</p>
+      <h2 id="stack-title">Stack</h2>
+    </div>
+    <div class="stack">
+      <div class="card">
+        <h3><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg></span>Backend</h3>
+        <ul class="chips"><li class="chip hi">Laravel</li><li class="chip hi">PHP</li><li class="chip hi">Python</li><li class="chip hi">Go</li><li class="chip">Node.js</li><li class="chip">Hono</li><li class="chip">Lumen</li><li class="chip">Flask</li></ul>
+      </div>
+      <div class="card">
+        <h3><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>Data</h3>
+        <ul class="chips"><li class="chip hi">PostgreSQL</li><li class="chip">MySQL</li><li class="chip">Redis</li><li class="chip">MongoDB</li><li class="chip">Cloudflare D1</li><li class="chip">Firebase</li></ul>
+      </div>
+      <div class="card">
+        <h3><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/></svg></span>Infrastructure</h3>
+        <ul class="chips"><li class="chip hi">Cloudflare (Workers, R2, Queues)</li><li class="chip hi">Grafana</li><li class="chip">Prometheus</li><li class="chip">Loki</li><li class="chip">Nginx</li><li class="chip">GitLab CI/CD</li><li class="chip">Google Cloud</li><li class="chip">AWS</li><li class="chip">Docker</li></ul>
+      </div>
+      <div class="card">
+        <h3><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>Mobile &amp; frontend</h3>
+        <ul class="chips"><li class="chip">Swift</li><li class="chip">SwiftUI</li><li class="chip">Kotlin</li><li class="chip">Android</li><li class="chip">React</li><li class="chip">Vue</li><li class="chip">NuxtJS</li></ul>
+      </div>
+    </div>
+    <p class="legend"><span class="chip hi">Primary</span> marks the tools I use most.</p>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section class="band section" aria-labelledby="cred-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Background</p>
+      <h2 id="cred-title">Education, credentials &amp; community</h2>
+    </div>
+    <div class="creds">
+      <div class="card">
+        <h3>Education</h3>
+        <ul class="cred-list">
+          <li><strong>Apple Developer Institute for Entrepreneurship</strong>Catalyst Program (Nada / Tunelab) <span class="m">· Mar 2026 – Aug 2026</span></li>
+          <li><strong>Apple Developer Academy</strong>Bali <span class="m">· Mar 2025 – Dec 2025</span></li>
+          <li><strong>Universitas Multimedia Nusantara</strong>B.Sc. Information Systems · GPA 3.85 / 4.00 <span class="m">· Aug 2019 – Jul 2023</span></li>
+          <li><strong>Bangkit Academy</strong>Mobile Development · Graduated with Distinction (top 10%) <span class="m">· Feb 2022 – Jul 2022</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Publication &amp; certifications</h3>
+        <ul class="cred-list">
+          <li><strong><a href="https://doi.org/10.1109/IBDAP62940.2024.10689708" rel="noopener">Adverse Media Classification: A New Era of Risk Management with XGBoost and Gradient Boosting Algorithms <span aria-hidden="true">↗</span></a></strong><span class="m">IEEE IBDAP 2024</span></li>
+          <li><strong><a href="https://www.credential.net/c05c17d2-dd1b-4b70-a524-e2226f547afa" rel="noopener">Google Associate Android Developer <span aria-hidden="true">↗</span></a></strong><span class="m">Jul 2022</span></li>
+          <li><strong>Certified Specialist in Data Visualization</strong><span class="m">PASAS Institute · Mar 2022</span></li>
+          <li><strong><a href="https://codein.withgoogle.com/archive/2018/" target="_blank" rel="noopener">Google Code-in 2018 Grand Prize Winner</a></strong> (OpenWISP): one of 54 winners among 3,124 students from 77 countries, and the only winner from Indonesia.</li>
+        </ul>
+        <div class="cert-thumbs">
+          <img src="certificates/AAD.jpg" alt="Google Associate Android Developer certificate" loading="lazy">
+          <img src="certificates/CISDV.jpg" alt="Certified Specialist in Data Visualization certificate" loading="lazy">
+        </div>
+      </div>
+      <div class="card">
+        <h3>Community</h3>
+        <ul class="cred-list">
+          <li><strong>Front of House volunteer</strong>Google for Developers &amp; AWS User Group Indonesia <span class="m">· Jul 2024 – Present</span><br><span class="m">AWS Community Day 2026, DevFest Cloud Jakarta 2024 &amp; 2026, Cloud Next Extended Jakarta 2026, Build with AI 2026, Google I/O Extended 2024.</span></li>
+          <li><strong>Google Code-in 2019 Mentor</strong>OpenWISP</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Awards</h3>
+        <details class="more" style="margin-top:0">
+          <summary>Show awards (4)<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="more-body">
+            <ul class="bullets">
+              <li>1st, Hackathon GenFest 2021 UI/UX</li>
+              <li>1st, Tangerang Skill Competition, Web Design &amp; Development (2018, 2019)</li>
+              <li>2nd, Banten Skill Competition (2018)</li>
+              <li>1st, Web Design LINEA (2017, 2018)</li>
+            </ul>
+          </div>
+        </details>
       </div>
     </div>
   </div>
 </section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="contact-card">
+      <h2 id="contact-title">Let's talk.</h2>
+      <p>Open to backend and platform roles in Jakarta or remote. I read every message.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="mailto:me@rezajuliandri.my.id"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>me@rezajuliandri.my.id</a>
+        <a class="btn" href="https://linkedin.com/in/rezajuliandri" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/ppabcd" rel="noopener">GitHub</a>
+        <a class="btn" href="resume.pdf" download>Download resume</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <span>&copy; 2026 Reza Juliandri</span>
-    <span>Tangerang, Indonesia</span>
+  <div class="wrap">
+    <span>© 2026 Reza Juliandri · Tangerang, Indonesia</span>
+    <a href="#top">Back to top ↑</a>
   </div>
 </footer>
-
-<!-- lightbox -->
-<div id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
-  <div class="lb-inner">
-    <button class="lb-close" id="lbClose"><span>close</span><span class="kbd">esc</span></button>
-    <div class="lb-frame">
-      <img id="lbImg" src="" alt="">
-      <div class="lb-cap"><span id="lbTitle"></span><span class="dim" id="lbHint">click outside to dismiss</span></div>
-    </div>
-  </div>
-</div>
-
+<script>document.querySelectorAll(".menu-panel a").forEach(function(a){a.addEventListener("click",function(){a.closest("details").open=false})});</script>
+<!-- lightbox: click project, design and certificate images to enlarge -->
+<style>
+  img[src*="/certificates/"]{object-fit:contain !important;object-position:center !important;background:#fff}
+  img[src$="about.jpg"]{object-fit:cover;object-position:26% 50% !important}
+  img[src$="profile.jpg"]{object-fit:cover;object-position:72% 45% !important}
+  .lb-zoom{cursor:zoom-in}
+  .lb-zoom:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+  dialog.lb{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);max-height:92vh;overflow:visible}
+  dialog.lb::backdrop{background:rgba(10,12,16,.82)}
+  dialog.lb img{display:block;max-width:min(1100px,94vw);max-height:86vh;width:auto;height:auto;border-radius:12px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+  dialog.lb figcaption{color:#fff;font:500 14px/1.4 system-ui,sans-serif;text-align:center;margin-top:10px}
+  dialog.lb button{position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:#111;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+</style>
+<dialog class="lb" id="lb" aria-label="Enlarged image">
+  <button type="button" aria-label="Close">×</button>
+  <figure style="margin:0"><img alt=""><figcaption></figcaption></figure>
+</dialog>
 <script>
-(function () {
-  'use strict';
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ── helpers ─────────────────────────────────────────────────── */
-  function $(s, r) { return (r || document).querySelector(s); }
-  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
-  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-
-  function highlight(json) {
-    return esc(json).replace(
-      /("(?:\\u[a-fA-F0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(?:true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/g,
-      function (m) {
-        var cls = 'j-num';
-        if (m.charAt(0) === '"') cls = /:\s*$/.test(m) ? 'j-key' : 'j-str';
-        else if (/^(true|false|null)$/.test(m)) cls = 'j-bool';
-        return '<span class="' + cls + '">' + m + '</span>';
-      }
-    );
-  }
-
-  // Career started Aug 2017; everything that quotes a duration derives from this.
-  var CAREER_START = new Date(2017, 7, 1);
-  var YEAR_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight',
-    'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen',
-    'seventeen', 'eighteen', 'nineteen', 'twenty'];
-
-  function careerYears() {
-    var now = new Date(), y = now.getFullYear() - CAREER_START.getFullYear();
-    var m = now.getMonth() - CAREER_START.getMonth();
-    if (m < 0 || (m === 0 && now.getDate() < CAREER_START.getDate())) y--;
-    return y;
-  }
-  function careerYearsWord() {
-    var n = careerYears();
-    return YEAR_WORDS[n] || String(n);
-  }
-
-  function localTime() {
-    try {
-      return new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false
-      }).format(new Date());
-    } catch (e) {
-      return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
-    }
-  }
-
-  /* ── api console ─────────────────────────────────────────────── */
-  var ENDPOINTS = {
-    now: function () {
-      return {
-        local_time: localTime(),
-        timezone: 'Asia/Jakarta (UTC+7)',
-        location: 'Tangerang, Indonesia',
-        currently: ['senior backend engineering at Kredibel', 'building Nada at Tunelab', 'building Anadex'],
-        recent: 'Catalyst Program · Apple Developer Institute for Entrepreneurship, 2026'
-      };
-    }
-  };
-
-  var termOut = $('#termOut'), termMeta = $('#termMeta'), termCmd = $('.term-cmd b'), latEl = $('#lat');
-  var typeRaf = null, typeFallback = null;
-
-  // me/stack/work are real files in this repo, so `curl` gets byte-for-byte what the
-  // page shows. /now is the exception on purpose: a clock cannot be a static file.
-  var ENDPOINT_FILES = { me: 'me.json', stack: 'stack.json', work: 'work.json' };
-  var SITE = 'https://rezajuliandri.my.id/';
-
-  function computeNow() {
-    var t0 = performance.now();
-    var body = JSON.stringify(ENDPOINTS.now(), null, 2);
-    return {
-      body: body,
-      command: '// computed in your browser, not a file you can curl',
-      meta: '<span class="dim">local</span> &nbsp;' + body.length + ' bytes',
-      ms: Math.max(1, Math.round(performance.now() - t0))
-    };
-  }
-
-  function fetchEndpoint(ep) {
-    var file = ENDPOINT_FILES[ep];
-    var t0 = performance.now();
-    // no-store so the timing shown is a real round trip, not a cache hit
-    return fetch(file, { cache: 'no-store' }).then(function (response) {
-      return response.text().then(function (text) {
-        var ms = Math.max(1, Math.round(performance.now() - t0));
-        var type = (response.headers.get('content-type') || 'application/json').split(';')[0];
-        var label = response.ok ? 'acc' : 'dim';
-        return {
-          body: text.trim(),
-          command: 'curl -s ' + SITE + file,
-          meta: '<span class="' + label + '">' + response.status + '</span> &nbsp;' + type +
-                ' &nbsp;·&nbsp; ' + text.trim().length + ' bytes &nbsp;·&nbsp; ' + ms + 'ms',
-          ms: ms
-        };
-      });
-    }).catch(function (networkError) {
-      return {
-        body: '// ' + networkError.message,
-        command: 'curl -s ' + SITE + file,
-        meta: '<span class="dim">request failed</span>',
-        ms: 0
-      };
-    });
-  }
-
-  function loadEndpoint(ep) {
-    return ep === 'now' ? Promise.resolve(computeNow()) : fetchEndpoint(ep);
-  }
-
-  function stopReveal() {
-    if (typeRaf) { cancelAnimationFrame(typeRaf); typeRaf = null; }
-    if (typeFallback) { clearTimeout(typeFallback); typeFallback = null; }
-  }
-
-  function revealResponse(body) {
-    stopReveal();
-    if (reduced) { termOut.innerHTML = highlight(body); return; }
-
-    // time-based reveal so the duration holds even when frames are throttled
-    var start = null, dur = 420;
-    function done() {
-      stopReveal();
-      termOut.innerHTML = highlight(body);
-    }
-    termOut.textContent = '';
-    typeRaf = requestAnimationFrame(function frame(t) {
-      if (start === null) start = t;
-      var p = Math.min(1, (t - start) / dur);
-      if (p >= 1) { done(); return; }
-      termOut.textContent = body.slice(0, Math.floor(p * body.length));
-      typeRaf = requestAnimationFrame(frame);
-    });
-    // rAF is paused in background tabs, so make sure the response still lands
-    typeFallback = setTimeout(done, dur + 400);
-  }
-
-  var inFlight = 0;
-
-  function request(ep) {
-    if (!termOut) return;
-    stopReveal();
-
-    var ticket = ++inFlight;
-    termCmd.textContent = ep === 'now'
-      ? '// computed in your browser'
-      : 'curl -s ' + SITE + ENDPOINT_FILES[ep];
-    termOut.textContent = '';
-    termMeta.innerHTML = '<span class="dim">…</span>';
-    if (latEl) latEl.textContent = '…';
-
-    loadEndpoint(ep).then(function (result) {
-      if (ticket !== inFlight) return; // a newer click already won
-      termCmd.textContent = result.command;
-      termMeta.innerHTML = result.meta;
-      if (latEl) latEl.textContent = result.ms ? result.ms + 'ms' : '·';
-      revealResponse(result.body);
-    });
-  }
-
-  $$('.chip').forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      $$('.chip').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
-      chip.setAttribute('aria-pressed', 'true');
-      request(chip.dataset.ep);
-    });
+(function(){
+  var lb=document.getElementById('lb'), big=lb.querySelector('img'), cap=lb.querySelector('figcaption');
+  var skip=/nada-icon|nada-wordmark|anadex-icon|anadex-wordmark/;
+  document.querySelectorAll('img').forEach(function(img){
+    var src=img.getAttribute('src')||'';
+    if(!/\/(projects|certificates)\//.test(src)||skip.test(src)||img.closest('dialog'))return;
+    img.classList.add('lb-zoom'); img.tabIndex=0; img.setAttribute('role','button');
+    img.setAttribute('aria-label','Enlarge image: '+(img.alt||'image'));
+    function open(e){ if(img.closest('a')) e.preventDefault(); big.src=img.currentSrc||img.src; big.alt=img.alt; cap.textContent=img.alt; lb.showModal(); }
+    img.addEventListener('click',open);
+    img.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();open(e);} });
   });
-  request('me');
-
-  /* ── clocks ──────────────────────────────────────────────────── */
-  var clock = $('#clock');
-  function tick() {
-    if (clock) clock.textContent = 'Tangerang, ID · ' + localTime() + ' WIB';
-  }
-  tick(); setInterval(tick, 15000);
-
-  /* ── experience duration, derived not hard-coded ─────────────── */
-  (function () {
-    var n = careerYears(), word = careerYearsWord();
-    $$('[data-yrs-num]').forEach(function (el) { el.textContent = String(n); });
-    $$('[data-yrs-word]').forEach(function (el) {
-      el.textContent = word.charAt(0).toUpperCase() + word.slice(1);
-    });
-
-    var re = new RegExp('\\b(' + YEAR_WORDS.join('|') + ')(\\s+years)\\b', 'i');
-    ['meta[name="description"]', 'meta[property="og:description"]'].forEach(function (sel) {
-      var m = $(sel);
-      if (!m) return;
-      m.content = m.content.replace(re, function (_, hit, tail) {
-        var w = word;
-        if (hit.charAt(0) === hit.charAt(0).toUpperCase()) w = w.charAt(0).toUpperCase() + w.slice(1);
-        return w + tail;
-      });
-    });
-  })();
-
-  /* ── header: burger, spy, progress ───────────────────────────── */
-  var burger = $('#burger'), mobnav = $('#mobnav');
-  burger.addEventListener('click', function () {
-    var open = mobnav.classList.toggle('open');
-    burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    $('#ic-open').toggleAttribute('hidden', open);
-    $('#ic-close').toggleAttribute('hidden', !open);
-  });
-  $$('#mobnav a').forEach(function (a) {
-    a.addEventListener('click', function () {
-      mobnav.classList.remove('open');
-      burger.setAttribute('aria-expanded', 'false');
-      $('#ic-open').removeAttribute('hidden');
-      $('#ic-close').setAttribute('hidden', '');
-    });
-  });
-
-  var bar = $('#progress');
-  var navLinks = $$('nav.main a');
-  function onScroll() {
-    var h = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  var spy = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      var id = e.target.id;
-      navLinks.forEach(function (a) {
-        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
-      });
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  $$('section[id]').forEach(function (s) { spy.observe(s); });
-
-  /* ── tabs ────────────────────────────────────────────────────── */
-  var tabs = $$('.tab');
-  function selectTab(tab) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute('aria-selected', String(on));
-      $('#' + t.dataset.panel).toggleAttribute('hidden', !on);
-    });
-  }
-  tabs.forEach(function (tab, i) {
-    tab.addEventListener('click', function () { selectTab(tab); });
-    tab.addEventListener('keydown', function (e) {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      e.preventDefault();
-      var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-      next.focus(); selectTab(next);
-    });
-  });
-
-  /* ── lightbox ────────────────────────────────────────────────── */
-  var lb = $('#lightbox'), lbImg = $('#lbImg'), lbTitle = $('#lbTitle'), lbClose = $('#lbClose');
-  var lastFocus = null;
-
-  function openLb(src, title, alt) {
-    lastFocus = document.activeElement;
-    lbImg.src = src; lbImg.alt = alt || title || '';
-    lbTitle.textContent = title || '';
-    lb.classList.add('open');
-    document.body.classList.add('locked');
-    requestAnimationFrame(function () { lb.classList.add('shown'); });
-    lbClose.focus();
-  }
-  function closeLb() {
-    lb.classList.remove('shown');
-    document.body.classList.remove('locked');
-    setTimeout(function () { lb.classList.remove('open'); lbImg.src = ''; }, reduced ? 0 : 250);
-    if (lastFocus) lastFocus.focus();
-  }
-
-  $$('[data-img]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      openLb(btn.dataset.img, btn.dataset.title, ($('img', btn) || {}).alt);
-    });
-  });
-  lbClose.addEventListener('click', closeLb);
-  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      if (lb.classList.contains('open')) closeLb();
-      else if (mobnav.classList.contains('open')) burger.click();
-    }
-    if (e.key === 'Tab' && lb.classList.contains('open')) { e.preventDefault(); lbClose.focus(); }
-  });
-
-  /* ── obfuscated contact links ────────────────────────────────── */
-  var mail = $('[data-mail]');
-  if (mail) mail.addEventListener('click', function (e) {
-    e.preventDefault();
-    window.location.href = 'mailto:' + ['me', 'rezajuliandri.my.id'].join('@');
-  });
-  $$('[data-ext]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      window.open(atob(a.dataset.ext), '_blank', 'noopener');
-    });
-  });
-
-  /* ── reveal on scroll ────────────────────────────────────────── */
-  var pending = $$('.rv');
-
-  function revealAll() {
-    pending.forEach(function (el) { el.classList.add('in'); });
-    pending = [];
-  }
-
-  // IntersectionObserver is the nice path, but it can be deferred (background
-  // tabs) or absent. A plain geometry sweep on scroll guarantees nothing is
-  // ever left stuck at opacity 0.
-  function sweep() {
-    if (!pending.length) return;
-    var limit = window.innerHeight * 0.94;
-    pending = pending.filter(function (el) {
-      if (el.getBoundingClientRect().top > limit) return true;
-      el.classList.add('in');
-      return false;
-    });
-  }
-
-  if (reduced || !('IntersectionObserver' in window)) {
-    revealAll();
-  } else {
-    var rio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('in');
-        rio.unobserve(e.target);
-        pending = pending.filter(function (el) { return el !== e.target; });
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    pending.forEach(function (el) { rio.observe(el); });
-
-    sweep();
-    window.addEventListener('scroll', sweep, { passive: true });
-    window.addEventListener('resize', sweep, { passive: true });
-    window.addEventListener('load', sweep);
-    setTimeout(sweep, 1200);
-  }
+  lb.querySelector('button').addEventListener('click',function(){lb.close();});
+  lb.addEventListener('click',function(e){ if(e.target===lb) lb.close(); });
 })();
 </script>
+
+<!-- open source section -->
+<style>
+  .oss{padding:56px 0}
+  .oss .oss-head{margin:0 0 20px}
+  .oss .oss-head h2{margin:0 0 6px}
+  .oss .oss-head p{margin:0;opacity:.72}
+  .oss-grid{display:grid;gap:18px;grid-template-columns:1fr}
+  @media(min-width:760px){.oss-grid{grid-template-columns:1fr 1fr}}
+  .oss-card,.oss-card:hover,.oss-card *{text-decoration:none !important}
+  .oss-card{display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:16px;border:1px solid rgba(127,127,127,.22);background:rgba(127,127,127,.05);color:inherit;text-decoration:none;transition:transform .15s,border-color .15s}
+  .oss-card:hover,.oss-card:focus-visible{transform:translateY(-2px);border-color:var(--oss-accent)}
+  .oss-card:focus-visible{outline:2px solid var(--oss-accent);outline-offset:3px}
+  .oss-top{display:flex;align-items:center;gap:10px}
+  .oss-top svg{width:22px;height:22px;flex:none}
+  .oss-card h3{margin:0;font-size:1.15rem}
+  .oss-meta{font-size:.82rem;opacity:.65}
+  .oss-card p{margin:0;line-height:1.55}
+  .oss-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+  .oss-chips span{font-size:.78rem;padding:4px 10px;border-radius:999px;border:1px solid rgba(127,127,127,.28)}
+  .oss-link{font-size:.88rem;font-weight:600;color:var(--oss-accent)}
+  @media (prefers-reduced-motion: reduce){.oss-card{transition:none}.oss-card:hover{transform:none}}
+</style>
+<script data-accent="#5b5bd6">
+(function(){
+  var ACC=(document.currentScript&&document.currentScript.dataset.accent)||'#2563eb';
+  var exp=document.getElementById('experience'); if(!exp) return;
+  var sec=exp.closest('section')||exp;
+  var work=document.getElementById('work'); var inner=work&&work.closest('section')?work.closest('section').firstElementChild:null;
+  var gh='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>';
+  function card(name,url,meta,desc,chips){
+    return '<a class="oss-card" href="'+url+'" target="_blank" rel="noopener"><div class="oss-top">'+gh+'<h3>'+name+'</h3></div>'+
+      '<div class="oss-meta">'+meta+'</div><p>'+desc+'</p><div class="oss-chips">'+chips.map(function(c){return '<span>'+c+'</span>';}).join('')+'</div>'+
+      '<span class="oss-link">github.com/ppabcd/'+url.split('/').pop()+' ↗</span></a>';
+  }
+  var s=document.createElement('section'); s.className='oss'; s.id='open-source'; s.setAttribute('aria-labelledby','oss-h');
+  s.style.setProperty('--oss-accent',ACC);
+  var body='<div class="oss-head"><h2 id="oss-h">Open source</h2><p>Native macOS apps I build in the open. Everything that touches the cloud runs in the user\'s own Cloudflare account.</p></div><div class="oss-grid">'+
+    card('Finance','https://github.com/ppabcd/finance','Swift · macOS · AGPL-3.0',
+      'A private ledger of your bank transactions, built from the receipt emails your banks already send. An Email Worker in your own Cloudflare account checks the sender, encrypts each receipt end to end and pushes it to your Mac, which reads it with JSON templates. No third-party dependencies.',
+      ['Swift','Cloudflare Email Workers','Durable Objects','End-to-end encryption'])+
+    card('Personal Tools','https://github.com/ppabcd/personal-tools','Swift · macOS menu bar app',
+      '2FA codes, email OTPs, zero-knowledge backups and developer tools in about 1 MB. OTP emails are encrypted to the Mac (X25519 + AES-256-GCM) by a Worker in your own Cloudflare account, and 2FA backups go to your own R2 bucket.',
+      ['Swift','Cloudflare Workers','R2','X25519 · AES-256-GCM'])+
+    '</div>';
+  if(inner){ var w=document.createElement(inner.tagName); w.className=inner.className; w.innerHTML=body; s.appendChild(w); }
+  else { s.innerHTML='<div style="max-width:1120px;margin:0 auto;padding:0 20px">'+body+'</div>'; }
+  var eh=sec.querySelector('h2');
+  if(eh){ var hd=s.querySelector('.oss-head'); var cl=eh.parentElement.cloneNode(true);
+    cl.removeAttribute('id'); cl.querySelectorAll('[id]').forEach(function(e){e.removeAttribute('id');});
+    var h2=cl.querySelector('h2'); h2.textContent='Open source'; h2.id='oss-h';
+    cl.querySelectorAll('*').forEach(function(e){ if(e===h2||e.children.length||e.closest('h2')) return; var t=e.textContent.trim(); if(!t) return;
+      e.textContent = t.length<24 ? 'Code' : hd.querySelector('p').textContent; });
+    if(cl.querySelectorAll('p').length===0){ var pp=document.createElement('p'); pp.textContent=hd.querySelector('p').textContent; pp.style.opacity='.72'; cl.appendChild(pp); }
+    if(cl!==null && eh.parentElement!==sec){ hd.replaceWith(cl); }
+  }
+  sec.parentNode.insertBefore(s,sec);
+  [].slice.call(s.querySelectorAll('*')).forEach(function(e){ if(!e.closest('.oss-grid') && e.children.length===0 && e.textContent.length>40 && e.getBoundingClientRect().width<320) e.remove(); });
+  // nav link
+  var navExp=document.querySelector('nav a[href="#experience"]');
+  if(navExp){ var item=navExp.parentNode.tagName==='LI'?navExp.parentNode:navExp; var c=item.cloneNode(true); var ca=c.tagName==='A'?c:c.querySelector('a'); ca.setAttribute('href','#open-source'); ca.textContent='Open source'; item.parentNode.insertBefore(c,item); item.parentNode.insertBefore(document.createTextNode(' '),item); }
+})();
+</script>
+<!-- contact button icons -->
+<style>.ci{width:18px;height:18px;flex:none;vertical-align:-3px;margin-right:8px}.ci-wrap{display:inline-flex !important;align-items:center}</style>
+<script>
+(function(){
+  var I={
+    linkedin:'<svg class="ci" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>',
+    github:'<svg class="ci" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>',
+    resume:'<svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>',
+    mail:'<svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
+  };
+  var c=document.getElementById('contact'); if(!c) return;
+  c.querySelectorAll('a').forEach(function(a){
+    if(a.querySelector('svg')) return;
+    var h=a.getAttribute('href')||'', k=/linkedin\.com/.test(h)?'linkedin':/github\.com/.test(h)?'github':/resume\.pdf/.test(h)?'resume':/^mailto:/.test(h)?'mail':null;
+    if(!k) return;
+    a.insertAdjacentHTML('afterbegin',I[k]); a.classList.add('ci-wrap');
+  });
+})();
+</script>
+<!-- products 2x2 -->
+<style>@media(min-width:760px){.grid-4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}</style>
+<script>(function(){var l=document.querySelector('img[src*="ngide.in/logo"]');if(!l)return;var c=l.closest('article,li');if(c&&c.parentElement&&getComputedStyle(c.parentElement).display==='grid'&&!c.parentElement.classList.contains('bento'))c.parentElement.classList.add('grid-4');})();</script>
 </body>
 </html>
