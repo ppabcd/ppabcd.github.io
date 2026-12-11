@@ -71,6 +71,8 @@ ul{margin:0;padding:0}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .brand{font-weight:600;color:var(--text);letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
 .brand:hover{text-decoration:none}
+.hl{background:linear-gradient(transparent 58%,rgba(15,118,110,.22) 58%);color:inherit;padding:0 .08em;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+h1 .hl{padding:0;background:linear-gradient(transparent 62%,rgba(15,118,110,.2) 62%)}
 .brand-name{font-size:17px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
 .brand-r{display:inline-block;height:.92em;width:auto;vertical-align:-.06em;margin-right:.03em;overflow:visible}
 .brand-r g{stroke:currentColor;stroke-width:260;stroke-linejoin:round}
@@ -332,7 +334,7 @@ footer a{color:var(--muted)}
   <div class="wrap">
     <div>
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Senior Backend Engineer · Kredibel</p>
-      <h1 id="hero-title">I build the backends that keep fraud and trust platforms running.</h1>
+      <h1 id="hero-title">I build the backends that keep <mark class="hl">fraud and trust platforms</mark> running.</h1>
       <p class="sub">Backend engineer at Kredibel since 2018, now senior. I run its production infrastructure and PostgreSQL, and co-founded Tunelab, maker of Nada.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#case-studies">See case studies</a>
@@ -378,7 +380,7 @@ footer a{color:var(--muted)}
         <div class="case-cols">
           <div class="case-col"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>Context</h4><p>Kredibel serves millions of requests a month for consumers and businesses checking for fraud. The company decided to move production to new infrastructure, and I ran the migration.</p></div>
           <div class="case-col"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>What I did</h4><p>Moved the production stack over and set up PostgreSQL (50 GB+) with cross-region replicas. Built disaster recovery with tested restores and encrypted backups on Cloudflare R2, and monitoring on Grafana, Prometheus and Loki with 23 alert rules.</p></div>
-          <div class="case-col outcome"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Outcome</h4><p>Today the platform runs at 99.9% uptime with p95 latency under 500 ms, with backups we have actually restored from.</p></div>
+          <div class="case-col outcome"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Outcome</h4><p>Today the platform runs at <mark class="hl">99.9% uptime</mark> with <mark class="hl">p95 latency under 500 ms</mark>, with backups we have actually restored from.</p></div>
         </div>
         <ul class="chips" aria-label="Technologies">
           <li class="chip">PostgreSQL</li><li class="chip">Laravel</li><li class="chip">Cloudflare R2</li><li class="chip">Grafana</li><li class="chip">Prometheus</li><li class="chip">Loki</li><li class="chip">Nginx</li>
@@ -393,7 +395,7 @@ footer a{color:var(--muted)}
         <div class="case-cols">
           <div class="case-col"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>Context</h4><p>In 2018 I designed Kredibel's original backend as Lumen microservices (auth, API, bank, admin, log, mobile) on a shared core with one JSON response and error standard.</p></div>
           <div class="case-col"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>What I did</h4><p>By 2023 the overhead of running many services outweighed the benefits for a small team. I decided to consolidate them into a single Laravel app and led the kredibel.com rebuild, moving the site from kredibel.co.id to kredibel.com.</p></div>
-          <div class="case-col outcome"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Outcome</h4><p>One codebase to deploy, monitor and reason about, and less operational overhead for the team. Architecture should fit the team that runs it.</p></div>
+          <div class="case-col outcome"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Outcome</h4><p>One codebase to deploy, monitor and reason about, and <mark class="hl">less operational overhead</mark> for the team. Architecture should fit the team that runs it.</p></div>
         </div>
         <ul class="chips" aria-label="Technologies">
           <li class="chip">Laravel</li><li class="chip">Lumen</li><li class="chip">PostgreSQL</li><li class="chip">Redis</li>
@@ -408,7 +410,7 @@ footer a{color:var(--muted)}
         <div class="case-cols">
           <div class="case-col"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>Context</h4><p>Nada is an iOS app that turns humming into music. Users create on the go, often offline, across devices.</p></div>
           <div class="case-col"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>What I did</h4><p>Built a provider-agnostic sync layer decoupled from CloudKit, with offline queueing, cursor-based sync state and conflict resolution, on a backend running on Cloudflare Workers (Hono, D1, KV, R2, Queues).</p></div>
-          <div class="case-col outcome"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Outcome</h4><p>2,400+ registered users, 2,700+ App Store downloads and 7,000+ tracks created. Incubated by the Apple Developer Institute for Entrepreneurship (Catalyst Program, 2026).</p></div>
+          <div class="case-col outcome"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Outcome</h4><p><mark class="hl">2,400+ registered users</mark>, 2,700+ App Store downloads and <mark class="hl">7,000+ tracks created</mark>. Incubated by the Apple Developer Institute for Entrepreneurship (Catalyst Program, 2026).</p></div>
         </div>
         <ul class="chips" aria-label="Technologies">
           <li class="chip">Swift</li><li class="chip">SwiftUI</li><li class="chip">Hono</li><li class="chip">Cloudflare Workers</li><li class="chip">D1</li><li class="chip">R2</li>
@@ -510,9 +512,9 @@ footer a{color:var(--muted)}
           <p class="role">Senior Backend Engineer</p>
           <p class="role-meta">Full-time · Feb 2026 – Present</p>
           <ul class="bullets">
-            <li>Built fraud-reporting APIs behind 283k+ scam reports, 177k+ blacklisted entries and Rp424.6B+ in losses avoided.</li>
-            <li>Serve millions of requests per month at 99.9% uptime, p95 under 500 ms.</li>
-            <li>Ran the production migration to new infrastructure; run PostgreSQL (50 GB+) with cross-region replicas.</li>
+            <li>Built fraud-reporting APIs behind <mark class="hl">283k+ scam reports</mark>, 177k+ blacklisted entries and <mark class="hl">Rp424.6B+ in losses avoided</mark>.</li>
+            <li>Serve <mark class="hl">millions of requests per month</mark> at 99.9% uptime, p95 under 500 ms.</li>
+            <li>Ran the <mark class="hl">production migration</mark> to new infrastructure; run PostgreSQL (50 GB+) with cross-region replicas.</li>
             <li>Built disaster recovery (tested restores, encrypted R2 backups) and Grafana/Prometheus monitoring with 23 alert rules.</li>
             <li>Built OIDC/PKCE SSO with mandatory OTP across all apps and hardened API authorization.</li>
             <li>Built an LLM-assisted adverse-media pipeline; improved and migrated the KYC service (OCR fixes, lower memory use).</li>
@@ -537,7 +539,7 @@ footer a{color:var(--muted)}
         </div>
         <div>
           <ul class="bullets" style="margin-top:0">
-            <li>Co-founded Tunelab and lead backend and internal tooling for Nada (2,400+ registered users, 2,700+ App Store downloads, 7,000+ tracks created). Incubated by the Apple Developer Institute for Entrepreneurship (Catalyst Program, 2026).</li>
+            <li>Co-founded Tunelab and lead backend and internal tooling for Nada (<mark class="hl">2,400+ registered users</mark>, 2,700+ App Store downloads, 7,000+ tracks created). Incubated by the Apple Developer Institute for Entrepreneurship (Catalyst Program, 2026).</li>
             <li>Built Nada's offline-first data sync: a provider-agnostic layer decoupled from CloudKit, with offline queueing, cursor-based sync state, and conflict resolution.</li>
             <li>Built the internal analytics dashboard (Hono, Cloudflare D1, React) unifying App Store, Mixpanel, social, ads, and YouTube metrics.</li>
             <li>Built email campaign infrastructure on Cloudflare Email, Queues and D1, and markdown-based content tooling on Hono, R2 and React.</li>
@@ -599,7 +601,7 @@ footer a{color:var(--muted)}
           <div>
             <p class="role">React, Backend &amp; AI Instructor and Advisor</p>
             <p class="role-meta">Asah, led by Dicoding &amp; Accenture · Oct 2025 – Dec 2025</p>
-            <p>Taught backend development (JavaScript) to 70+ students; rated 4.89/5.0 as Instructor and 5.0/5.0 as capstone Advisor; 95% graduation rate.</p>
+            <p>Taught backend development (JavaScript) to 70+ students; rated <mark class="hl">4.89/5.0</mark> as Instructor and 5.0/5.0 as capstone Advisor; 95% graduation rate.</p>
           </div>
           <div>
             <p class="role">Mobile Development Instructor &amp; Mentor</p>
@@ -746,7 +748,7 @@ footer a{color:var(--muted)}
           <li><strong>Apple Developer Institute for Entrepreneurship</strong>Catalyst Program (Nada / Tunelab) <span class="m">· Mar 2026 – Aug 2026</span></li>
           <li><strong>Apple Developer Academy</strong>Bali <span class="m">· Mar 2025 – Dec 2025</span></li>
           <li><strong>Universitas Multimedia Nusantara</strong>B.Sc. Information Systems · GPA 3.85 / 4.00 <span class="m">· Aug 2019 – Jul 2023</span></li>
-          <li><strong>Bangkit Academy</strong>Mobile Development · Graduated with Distinction (top 10%) <span class="m">· Feb 2022 – Jul 2022</span></li>
+          <li><strong>Bangkit Academy</strong>Mobile Development · Graduated with <mark class="hl">Distinction (top 10%)</mark> <span class="m">· Feb 2022 – Jul 2022</span></li>
         </ul>
       </div>
       <div class="card">
@@ -755,7 +757,7 @@ footer a{color:var(--muted)}
           <li><strong><a href="https://doi.org/10.1109/IBDAP62940.2024.10689708" rel="noopener">Adverse Media Classification: A New Era of Risk Management with XGBoost and Gradient Boosting Algorithms <span aria-hidden="true">↗</span></a></strong><span class="m">IEEE IBDAP 2024</span></li>
           <li><strong><a href="https://www.credential.net/c05c17d2-dd1b-4b70-a524-e2226f547afa" rel="noopener">Google Associate Android Developer <span aria-hidden="true">↗</span></a></strong><span class="m">Jul 2022</span></li>
           <li><strong>Certified Specialist in Data Visualization</strong><span class="m">PASAS Institute · Mar 2022</span></li>
-          <li><strong><a href="https://codein.withgoogle.com/archive/2018/" target="_blank" rel="noopener">Google Code-in 2018 Grand Prize Winner</a></strong> (OpenWISP): one of 54 winners among 3,124 students from 77 countries, and the only winner from Indonesia.</li>
+          <li><strong><a href="https://codein.withgoogle.com/archive/2018/" target="_blank" rel="noopener">Google Code-in 2018 Grand Prize Winner</a></strong> (OpenWISP): one of <mark class="hl">54 winners among 3,124 students</mark> from 77 countries, and the only winner from Indonesia.</li>
         </ul>
         <div class="cert-thumbs">
           <img src="certificates/AAD.jpg" alt="Google Associate Android Developer certificate" loading="lazy">
