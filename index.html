@@ -816,7 +816,7 @@ footer a{color:var(--muted)}
 <script>document.querySelectorAll(".menu-panel a").forEach(function(a){a.addEventListener("click",function(){a.closest("details").open=false})});</script>
 <!-- lightbox: click project, design and certificate images to enlarge -->
 <style>
-  img[src*="/certificates/"]{object-fit:contain !important;object-position:center !important;background:#fff}
+  img[src*="certificates/"]{object-fit:contain !important;object-position:center !important;background:#fff}
   img[src$="about.jpg"]{object-fit:cover;object-position:26% 50% !important}
   img[src$="profile.jpg"]{object-fit:cover;object-position:72% 45% !important}
   .lb-zoom{cursor:zoom-in}
@@ -834,10 +834,10 @@ footer a{color:var(--muted)}
 <script>
 (function(){
   var lb=document.getElementById('lb'), big=lb.querySelector('img'), cap=lb.querySelector('figcaption');
-  var skip=/nada-icon|nada-wordmark|anadex-icon|anadex-wordmark/;
+  var skip=/nada-icon|nada-wordmark|anadex-icon|anadex-wordmark|ngide-logo/;
   document.querySelectorAll('img').forEach(function(img){
     var src=img.getAttribute('src')||'';
-    if(!/\/(projects|certificates)\//.test(src)||skip.test(src)||img.closest('dialog'))return;
+    if(!/(^|\/)(projects|certificates)\//.test(src)||skip.test(src)||img.closest('dialog'))return;
     img.classList.add('lb-zoom'); img.tabIndex=0; img.setAttribute('role','button');
     img.setAttribute('aria-label','Enlarge image: '+(img.alt||'image'));
     function open(e){ if(img.closest('a')) e.preventDefault(); big.src=img.currentSrc||img.src; big.alt=img.alt; cap.textContent=img.alt; lb.showModal(); }
